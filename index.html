@@ -20,7 +20,6 @@ html, body {
   background-color: #ffde59;
   font-size: 13px;
 }
-
 /* スマホ縦画面警告 */
 #portrait-overlay {
   display: none;
@@ -44,7 +43,6 @@ html, body {
   font-weight: bold;
   margin-bottom: 10px;
 }
-
 /* 画面コンテナ */
 .screen {
   display: none;
@@ -63,7 +61,6 @@ html, body {
 .screen.active {
   display: flex;
 }
-
 /* 上部中央: スマホ/PC切替バー */
 .mode-switch-bar {
   position: fixed;
@@ -99,7 +96,6 @@ body.drawing-mode .mode-switch-bar {
   background: #ff4757;
   color: #ffffff;
 }
-
 /* POP ボタン */
 .pop-btn {
   display: inline-block;
@@ -127,7 +123,6 @@ body.drawing-mode .mode-switch-bar {
   opacity: 0.45;
   cursor: default;
 }
-
 /* タイトル画面 */
 #screen-title {
   cursor: pointer;
@@ -207,13 +202,13 @@ body.drawing-mode .mode-switch-bar {
      0px  7px 0 #ff4757,
      0px 11px 0 #111111;
 }
-.pop-title .accent-wing {
+.accent-wing {
   color: #ffde59;
   font-size: 52px;
   display: inline-block;
   margin-right: 4px;
 }
-.pop-title .sub-pv {
+.sub-pv {
   display: inline-block;
   background: #1e90ff;
   color: #ffffff;
@@ -265,7 +260,6 @@ body.drawing-mode .mode-switch-bar {
   pointer-events: none;
   z-index: 10;
 }
-
 /* カード枠 */
 .panel-card {
   background: #ffffff;
@@ -284,7 +278,6 @@ body.drawing-mode .mode-switch-bar {
   font-weight: bold;
   color: #222222;
 }
-
 /* マルチ画面用 */
 .pass-box {
   font-size: 28px;
@@ -342,7 +335,6 @@ body.drawing-mode .mode-switch-bar {
   display: none;
   white-space: nowrap;
 }
-
 /* 透明色パレット選択画面 */
 #screen-transparent .panel-card {
   width: 96%;
@@ -388,7 +380,6 @@ body.is-pc #trans-palette-grid {
   border: 1px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
 }
-
 /* モーダル共通 */
 .modal-bg {
   display: none;
@@ -415,7 +406,6 @@ body.is-pc #trans-palette-grid {
   margin: 8px auto;
   box-shadow: 0 4px 0 #222222;
 }
-
 /* お絵描き画面 */
 #screen-draw {
   flex-direction: row;
@@ -492,7 +482,6 @@ body.is-pc #trans-palette-grid {
   padding: 2px 7px;
   cursor: pointer;
 }
-
 /* 右側 GUI */
 #side-gui {
   width: 220px;
@@ -563,7 +552,6 @@ body.is-pc #side-gui {
 .sz-choice.active {
   background: #ff4757;
 }
-
 /* GUI 下部パレット */
 #side-palette {
   flex: 1;
@@ -592,7 +580,6 @@ body.is-pc #side-gui {
   opacity: 0.15;
   pointer-events: none;
 }
-
 /* プレビュー&点線サイズ調整枠 */
 .preview-box-wrap {
   position: relative;
@@ -670,7 +657,6 @@ body.is-pc #side-gui {
   background: #1e90ff;
   color: #ffffff;
 }
-
 /* ポケカラ縦3枠プレビュー画面 */
 #screen-poke-preview {
   background: #222222;
@@ -698,7 +684,6 @@ body.is-pc #side-gui {
   max-width: 340px;
   text-align: left;
 }
-
 /* PV合体編集画面 */
 #screen-pv {
   flex-direction: row;
@@ -790,9 +775,8 @@ body.is-pc #side-gui {
   background: #ffde59;
   border-color: #ff3838;
 }
-
-/* ③ 動画合体 (シーン別・長尺PV)画面 */
-#screen-scene-join .panel-card {
+/* ③ 動画合体(シーン別・長尺PV)画面 */
+#screen-scene-join.panel-card {
   width: 94%;
   max-width: 640px;
   height: 90%;
@@ -839,33 +823,29 @@ body.is-pc #side-gui {
 </style>
 </head>
 <body>
-
 <!-- スマホ縦画面警告 -->
 <div id="portrait-overlay">
   <div class="rotate-mark">↻</div>
   <div style="font-size:16px; font-weight: bold; margin-bottom: 6px;">スマホは横画面推奨です</div>
   <div style="font-size:12px;">横向きにするか、上部の「PC」切替を押してください</div>
 </div>
-
 <!-- スマホ/PC切替スイッチ -->
 <div class="mode-switch-bar" onclick="event.stopPropagation()">
   <span>表示:</span>
   <button type="button" class="switch-btn" id="sw-mobile" onclick="applyDevice('mobile')">スマホ</button>
   <button type="button" class="switch-btn" id="sw-pc" onclick="applyDevice('pc')">PC</button>
 </div>
-
 <!-- 同期通知トースト -->
 <div id="sync-toast" class="sync-toast"></div>
-
 <!-- 共通セーブファイル選択インプット (.json) -->
-<input type="file" id="project-file-input" accept=".json,application/json" style="display: none;" onchange="loadProjectFromFile(this.files[0])">
+<input type="file" id="project-file-input" accept=".json, application/json" style="display: none;" onchange="handleProjectFileSelected(this)">
 
 <!-- 1. タイトル画面 -->
 <div id="screen-title" class="screen active">
-  <div class="title-deco deco-1">★</div>
-  <div class="title-deco deco-2">♪</div>
-  <div class="title-deco deco-3">✎</div>
-  <div class="title-deco deco-4">✦</div>
+  <div class="title-deco deco-1">*</div>
+  <div class="title-deco deco-2">★</div>
+  <div class="title-deco deco-3">♪</div>
+  <div class="title-deco deco-4">+</div>
   <div class="title-logo-wrap">
     <div class="title-top-tag">ANIMATION &amp; MOVIE MAKER</div>
     <div class="pop-title">
@@ -874,7 +854,7 @@ body.is-pc #side-gui {
     </div>
   </div>
   <div class="blink-start" id="btn-title-start">TAP TO START</div>
-  <div class="version-badge" id="app-version-badge">Ver 2.0.0</div>
+  <div class="version-badge" id="app-version-badge">Ver 2.1.0</div>
 </div>
 
 <!-- 2. メニュー1: モード選択 -->
@@ -886,22 +866,22 @@ body.is-pc #side-gui {
     <button type="button" class="pop-btn orange" onclick="openSceneJoinScreen()">③ 動画合体 (シーン別)</button>
     <div id="single-load-area" style="margin-top:8px; padding-top:8px; border-top:2px dashed #ccc;">
       <div style="font-size: 10px; color: #333; margin-bottom:4px;">端末に保存したセーブファイル(.json)から再開できます</div>
-      <button type="button" class="pop-btn green" style="font-size:11px; padding: 5px 12px;" onclick="document.getElementById('project-file-input').click()">セーブファイルから再開</button>
+      <button type="button" class="pop-btn green" style="font-size:11px; padding: 5px 12px;" onclick="triggerLoadProjectFile()">セーブファイルから再開</button>
     </div>
   </div>
 </div>
 
-<!-- 2-2. マルチ: ホスト/ゲスト & プレイヤー名入力 -->
+<!-- 2-2. マルチ: ホスト/ゲスト&プレイヤー名入力 -->
 <div id="screen-multi-role" class="screen">
   <div class="panel-card">
-    <h2 class="panel-heading">マルチプレイ (最大3人)</h2>
+    <h2 class="panel-heading">マルチプレイ(最大3人)</h2>
     <div style="margin-bottom:8px;">
-      <label style="font-size:12px; font-weight:bold;">あなたのプレイヤー名:</label><br>
+      <label style="font-size: 12px; font-weight:bold;">あなたのプレイヤー名:</label><br>
       <input type="text" id="multi-player-name" class="pass-input" maxlength="12" placeholder="プレイヤー名" style="margin-top:4px;">
     </div>
     <div id="peer-net-status" style="font-size: 10px; color: #555; margin-bottom: 6px;">PeerJS 同期モード準備完了</div>
-    <button type="button" class="pop-btn" onclick="goHostCountScreen()">ホスト (部屋を作る)</button>
-    <button type="button" class="pop-btn blue" onclick="goGuestPassScreen()">ゲスト (参加する)</button>
+    <button type="button" class="pop-btn" onclick="goHostCountScreen()">ホスト(部屋を作る)</button>
+    <button type="button" class="pop-btn blue" onclick="goGuestPassScreen()">ゲスト(参加する)</button>
     <br>
     <button type="button" class="pop-btn gray" style="font-size: 12px; padding: 5px 14px;" onclick="showScreen('screen-menu1')">もどる</button>
   </div>
@@ -916,7 +896,7 @@ body.is-pc #side-gui {
       <option value="3" selected>3人</option>
     </select>
     <br><br>
-    <button type="button" class="pop-btn green" onclick="makeHostRoom()">決定 (部屋作成)</button>
+    <button type="button" class="pop-btn green" onclick="makeHostRoom()">決定(部屋作成)</button>
     <button type="button" class="pop-btn gray" onclick="showScreen('screen-multi-role')">もどる</button>
   </div>
 </div>
@@ -926,14 +906,14 @@ body.is-pc #side-gui {
   <div class="panel-card">
     <h2 class="panel-heading">4桁パスを参加者に伝えてください</h2>
     <div class="pass-box" id="room-pass-text">----</div>
-    <div id="host-wait-label" style="font-size:12px; font-weight:bold; margin-bottom:6px;">サーバー接続中...</div>
+    <div id="host-wait-label" style="font-size: 12px; font-weight: bold; margin-bottom: 6px;">サーバー接続中...</div>
     <div id="host-member-list" class="member-pill-list"></div>
     <button type="button" class="pop-btn green" id="btn-host-start-game" disabled onclick="hostStartMultiSession()">全員接続して次へ</button>
-    <button type="button" class="pop-btn gray" style="font-size:11px; padding:5px 12px;" onclick="cancelMultiRoom()">キャンセル</button>
+    <button type="button" class="pop-btn gray" style="font-size:11px; padding: 5px 12px;" onclick="cancelMultiRoom()">キャンセル</button>
   </div>
 </div>
 
-<!-- 2-5. ゲスト: パス入力 -->
+<!-- 2-5. ゲスト:パス入力 -->
 <div id="screen-guest-pass" class="screen">
   <div class="panel-card">
     <h2 class="panel-heading">ホストの4桁パスを入力</h2>
@@ -951,22 +931,22 @@ body.is-pc #side-gui {
     <div id="guest-wait-msg" style="font-size: 12px; font-weight:bold; margin-bottom: 8px;">接続処理中...</div>
     <div id="guest-member-list" class="member-pill-list"></div>
     <div style="font-size:11px; color:#555; margin-bottom:8px;">※ホストが次の手順を決定すると自動で画面が切り替わります</div>
-    <button type="button" class="pop-btn gray" style="font-size:11px; padding:5px 12px;" onclick="cancelMultiRoom()">切断してもどる</button>
+    <button type="button" class="pop-btn gray" style="font-size:11px; padding: 5px 12px;" onclick="cancelMultiRoom()">切断してもどる</button>
   </div>
 </div>
 
 <!-- 3. メニュー2: ゲームモード選択 -->
 <div id="screen-menu2" class="screen">
   <div class="panel-card">
-    <h2 class="panel-heading">素材制作・PV合体メニュー</h2>
+    <h2 class="panel-heading">素材制作 PV合体メニュー</h2>
     <div id="menu2-status" style="font-size: 11px; color:#222; font-weight:bold; margin-bottom: 6px;"></div>
-    <div id="menu2-multi-pv-status" style="display:none; font-size:11px; color:#1e90ff; font-weight:bold; margin-bottom:6px;"></div>
+    <div id="menu2-multi-pv-status" style="display: none; font-size:11px; color:#1e90ff; font-weight: bold; margin-bottom: 6px;"></div>
     <button type="button" class="pop-btn" onclick="chooseGameMode('anim')">(1) アニメーション素材 (各自最大10個)</button><br>
     <button type="button" class="pop-btn blue" onclick="chooseGameMode('bg')">(2) 背景 (1個につき最大3枚横長・各自最大3個)</button><br>
     <button type="button" class="pop-btn purple" id="btn-menu2-pv-join" onclick="onPvJoinMenuClicked()">(3) PV (合体作業へ)</button><br>
     <div id="menu2-save-row" style="margin-top:6px;">
       <button type="button" class="pop-btn green" style="font-size:11px; padding: 4px 12px;" onclick="saveProjectToFile()">本体にセーブ保存</button>
-      <button type="button" class="pop-btn orange" id="btn-menu2-load" style="font-size: 11px; padding: 4px 12px;" onclick="document.getElementById('project-file-input').click()">ファイル読込</button>
+      <button type="button" class="pop-btn orange" id="btn-menu2-load" style="font-size: 11px; padding: 4px 12px;" onclick="triggerLoadProjectFile()">ファイル読込(ホスト専用)</button>
     </div>
     <button type="button" class="pop-btn gray" style="font-size: 11px; padding: 4px 12px;" onclick="backFromMenu2()">モード選択へもどる</button>
   </div>
@@ -986,14 +966,14 @@ body.is-pc #side-gui {
   </div>
 </div>
 
-<!-- 4-2. 透明色確認ダイアログ -->
+<!-- 4-2.透明色確認ダイアログ -->
 <div id="modal-trans-confirm" class="modal-bg">
   <div class="panel-card">
     <div style="font-size:13px; font-weight: bold;">この色を透明色(スタンプ背景色)に指定しますか?</div>
     <div id="trans-big-box" class="big-swatch"></div>
     <div id="trans-hex-label" style="font-size: 11px; color:#444; margin-bottom: 6px;"></div>
     <button type="button" class="pop-btn green" style="padding:6px 18px; font-size:13px;" onclick="confirmTrans(true)">はい</button>
-    <button type="button" class="pop-btn gray" style="padding:6px 18px; font-size:13px;" onclick="confirmTrans(false)">いいえ</button>
+    <button type="button" class="pop-btn gray" style="padding: 6px 18px; font-size:13px;" onclick="confirmTrans(false)">いいえ</button>
   </div>
 </div>
 
@@ -1037,7 +1017,7 @@ body.is-pc #side-gui {
       <button type="button" class="t-btn" id="btn-next-page" onclick="goNextFrame()">
         次へ<span class="t-sub" id="lbl-next-limit">最大10枚</span>
       </button>
-      <button type="button" class="t-btn" id="btn-single-save" style="background:#70a1ff; color:#fff; grid-column: span 3;" onclick="saveProjectToFile()">
+      <button type="button" class="t-btn" id="btn-single-save" style="background: #70a1ff; color:#fff; grid-column: span 3;" onclick="saveProjectToFile()">
         ■セーブ(本体へファイル保存)
       </button>
       <button type="button" class="t-btn" id="btn-draw-done" style="background: #2ed573; grid-column: span 3;" onclick="onDrawDoneClicked()">
@@ -1075,15 +1055,15 @@ body.is-pc #side-gui {
         <button type="button" class="mini-pill" id="bg-dir-2" onclick="setBgDirection('neg')">左/上</button>
       </div>
     </div>
-    <div style="font-size:11px; font-weight:bold; margin-bottom:4px;">
+    <div style="font-size: 11px; font-weight:bold; margin-bottom:4px;">
       スピード: <span id="speed-val">200</span>ms
       <input type="range" id="speed-range" min="50" max="1000" step="50" value="200" style="width:140px; vertical-align:middle;" oninput="changeSpeed(this.value)">
     </div>
     <div id="preview-action-buttons">
       <button type="button" class="pop-btn orange" id="btn-pv-crop" style="padding: 5px 10px; font-size: 11px;" onclick="startCropSizeMode()">サイズ調整</button>
-      <button type="button" class="pop-btn purple" id="btn-pv-stamp" style="padding: 5px 10px; font-size:11px;" onclick="registerStamp()">スタンプ登録(最大10個)</button>
+      <button type="button" class="pop-btn purple" id="btn-pv-stamp" style="padding: 5px 10px; font-size: 11px;" onclick="registerStamp()">スタンプ登録(最大10個)</button>
       <button type="button" class="pop-btn blue" id="btn-pv-bg-reg" style="display: none; padding: 5px 10px; font-size:11px;" onclick="registerBackgroundAsset()">背景登録(最大3個)</button>
-      <button type="button" class="pop-btn orange" id="btn-pv-gif" style="display: none; padding: 5px 10px; font-size:11px;" onclick="saveBackgroundGIF()">GIF 保存</button>
+      <button type="button" class="pop-btn orange" id="btn-pv-gif" style="display: none; padding: 5px 10px; font-size: 11px;" onclick="saveBackgroundGIF()">GIF 保存</button>
       <button type="button" class="pop-btn green" id="btn-pv-save" style="padding: 5px 10px; font-size:11px;" onclick="savePreviewAsset()">PNG 保存</button>
       <button type="button" class="pop-btn" id="btn-pv-complete" style="padding: 5px 10px; font-size:11px;" onclick="onPreviewCompleteClicked()">完了(メニューへ)</button>
       <button type="button" class="pop-btn gray" style="padding: 5px 10px; font-size:11px;" onclick="closeAnimPreview()">もどる</button>
@@ -1094,7 +1074,7 @@ body.is-pc #side-gui {
 <!-- 6-2. 未登録警告ポップアップ -->
 <div id="modal-unsaved-warn" class="modal-bg">
   <div class="panel-card">
-    <div style="font-size:14px; font-weight:bold; color: #ff3838; margin-bottom: 6px;">▲ 登録がまだ完了していません!</div>
+    <div style="font-size: 14px; font-weight:bold; color: #ff3838; margin-bottom: 6px;">▲ 登録がまだ完了していません!</div>
     <div style="font-size:12px; color: #333; margin-bottom:10px;">
       「登録」ボタンを押さずに完了すると、今回の絵はPV合体で使えません。<br>このままメニューへ戻りますか?
     </div>
@@ -1106,11 +1086,11 @@ body.is-pc #side-gui {
 <!-- 6-3. ホスト用: PV合体前のデータ保存確認ポップアップ -->
 <div id="modal-host-save-ask" class="modal-bg">
   <div class="panel-card">
-    <div style="font-size:15px; font-weight:bold; color: #222; margin-bottom: 6px;">データ保存の確認</div>
-    <div style="font-size:12px; color: #333; margin-bottom:12px;">
-      全員がPV合体ボタンを押しました！<br>
-      現在の素材データを本体に保存しましたか？しますか？<br>
-      <span style="font-size:10px; color:#666;">（「はい」を押すとセーブデータを保存してからポケカラ設定へ進みます）</span>
+    <div style="font-size: 15px; font-weight:bold; color: #222; margin-bottom: 6px;">データ保存の確認</div>
+    <div style="font-size:12px; color: #333; margin-bottom: 12px;">
+      全員がPV合体ボタンを押しました!<br>
+      現在の素材データを本体に保存しましたか? しますか?<br>
+      <span style="font-size:10px; color: #666;">(「はい」を押すとセーブデータを保存してからポケカラ設定へ進みます)</span>
     </div>
     <button type="button" class="pop-btn green" style="padding: 6px 18px; font-size:13px;" onclick="onHostSaveAskChoice(true)">はい (保存して次へ)</button>
     <button type="button" class="pop-btn blue" style="padding: 6px 18px; font-size:13px;" onclick="onHostSaveAskChoice(false)">いいえ (そのまま次へ)</button>
@@ -1123,14 +1103,14 @@ body.is-pc #side-gui {
     <h3 class="panel-heading" id="multi-wait-title">他のプレイヤーを待機中...</h3>
     <div id="multi-wait-desc" style="font-size:12px; color:#333; margin-bottom:8px;"></div>
     <div id="multi-wait-members" class="member-pill-list"></div>
-    <button type="button" class="pop-btn gray" id="btn-multi-wait-cancel" style="display:none; font-size:11px; padding:4px 12px;" onclick="cancelPvReadyWait()">待機を取り消す</button>
+    <button type="button" class="pop-btn gray" id="btn-multi-wait-cancel" style="display: none; font-size:11px; padding: 4px 12px;" onclick="cancelPvReadyWait()">待機を取り消す</button>
   </div>
 </div>
 
 <!-- 7-1. ポケカラ用 (縦3枠) 上段・中段・下段割り当て設定 -->
 <div id="screen-poke-setup" class="screen">
   <div class="panel-card">
-    <h2 class="panel-heading">ポケカラ用 (縦3枠) 背景割り当て</h2>
+    <h2 class="panel-heading">ポケカラ用(縦3枠) 背景割り当て</h2>
     <div style="font-size:11px; color: #555; margin-bottom: 6px;">上段・中段・下段に誰のどの背景を配置するかプルダウンから選択してください</div>
     <div id="poke-slot-selectors" style="text-align:left; font-size:12px; margin-bottom:8px;"></div>
     <button type="button" class="pop-btn green" onclick="buildPokeVerticalPreview()">OK (縦プレビューへ)</button>
@@ -1145,11 +1125,9 @@ body.is-pc #side-gui {
   </div>
   <div class="panel-card" id="poke-control-panel">
     <h2 class="panel-heading">縦枠合体プレビュー</h2>
-    <div style="font-size:11px; color:#444; margin-bottom: 6px;">
+    <div style="font-size: 11px; color:#444; margin-bottom: 6px;">
       ※上段・中段・下段の隙間は0で、下段下部のみ約1cmの余白を確保しています。
     </div>
-
-    <!-- ホスト操作用コントロール -->
     <div id="poke-host-controls">
       <div class="option-row">
         <button type="button" class="mini-pill active" id="poke-scroll-toggle" onclick="togglePokeScroll()">スクロール: ON</button>
@@ -1178,10 +1156,8 @@ body.is-pc #side-gui {
         <button type="button" class="pop-btn gray" onclick="showScreen('screen-poke-setup')">もどる</button>
       </div>
     </div>
-
-    <!-- 全員OK/NO 投票エリア (マルチでホスト送信後に表示) -->
-    <div id="poke-vote-controls" style="display:none; margin-top:8px; border-top:2px dashed #ccc; padding-top:8px;">
-      <div style="font-size:12px; font-weight:bold; margin-bottom:4px;">この背景配置・動きでよろしいですか？</div>
+    <div id="poke-vote-controls" style="display: none; margin-top:8px; border-top:2px dashed #ccc; padding-top:8px;">
+      <div style="font-size:12px; font-weight:bold; margin-bottom:4px;">この背景配置・動きでよろしいですか?</div>
       <div id="poke-vote-status" class="member-pill-list"></div>
       <button type="button" class="pop-btn green" id="btn-poke-vote-ok" onclick="submitPokePreviewVote(true)">OK (賛成)</button>
       <button type="button" class="pop-btn" id="btn-poke-vote-no" onclick="submitPokePreviewVote(false)">NO (再調整)</button>
@@ -1213,7 +1189,7 @@ body.is-pc #side-gui {
     <div id="pv-top-hud">
       <div class="hud-badge" id="pv-timer-badge">残り 01:00</div>
       <div class="hud-badge" id="pv-target-badge">対象:上段/1枚目</div>
-      <button type="button" class="mini-pill" id="btn-pv-early-finish" style="pointer-events: auto;" onclick="finishPvEditingRound()">時間終了・合体へ</button>
+      <button type="button" class="mini-pill" id="btn-pv-early-finish" style="pointer-events: auto;" onclick="finishPvEditingRound()">時間終了 合体へ</button>
     </div>
     <canvas id="pv-canvas" width="360" height="640"></canvas>
   </div>
@@ -1237,7 +1213,7 @@ body.is-pc #side-gui {
       <span id="pv-stamp-scale-lbl">100%</span>
       <button type="button" class="mini-pill" onclick="changeSelectedStampScale(0.15)">+</button>
     </div>
-    <button type="button" class="pop-btn blue" style="padding: 5px 8px; font-size:11px; margin:0;" onclick="placeSelectedStamp()">スタンプ配置</button>
+    <button type="button" class="pop-btn blue" style="padding: 5px 8px; font-size: 11px; margin:0;" onclick="placeSelectedStamp()">スタンプ配置</button>
     <button type="button" class="pop-btn gray" id="btn-pv-force-end" style="padding: 4px 8px; font-size: 10px; margin:0;" onclick="finishPvEditingRound()">編集完了してプレビューへ</button>
   </div>
 </div>
@@ -1255,8 +1231,8 @@ body.is-pc #side-gui {
       <button type="button" class="pop-btn gray" style="padding: 5px 10px; font-size:11px;" onclick="clearSceneQueue()">全消去</button>
     </div>
     <div id="scene-list-container">
-      <div style="font-size:11px; color: #666; text-align:center; padding: 12px;">
-        シーン動画がまだありません。「+ シーン動画を追加」から選択してください。
+      <div style="font-size: 11px; color: #666; text-align:center; padding: 12px;">
+        シーン動画がまだありません。「+シーン動画を追加」から選択してください。
       </div>
     </div>
     <div id="scene-join-status" style="font-size:11px; font-weight:bold; color:#1e90ff; min-height: 18px; margin-bottom:4px;"></div>
@@ -1267,54 +1243,47 @@ body.is-pc #side-gui {
   </div>
 </div>
 
-<!-- 8. 合体プレビュー確認 & 全員完了 / 再度編集 フロー -->
+<!-- 8. 合体プレビュー確認& 全員完了/ 再度編集 フロー -->
 <div id="modal-pv-round-result" class="modal-bg">
   <div class="panel-card" style="max-width: 460px;">
-    <div style="font-size:14px; font-weight:bold; margin-bottom:4px;">合体アニメーションプレビュー</div>
+    <div style="font-size:14px; font-weight: bold; margin-bottom:4px;">合体アニメーションプレビュー</div>
     <canvas id="pv-result-canvas" width="270" height="480" style="border: 3px solid #222; background:#fff; max-height: 40vh; width:auto;"></canvas>
     <div id="pv-playback-duration-row" style="font-size: 11px; font-weight:bold; margin: 4px 0; background:#f8f9fa; border:2px solid #222; border-radius:8px; padding: 4px 8px;">
       再生時間設定: <span id="pv-play-sec-val">5</span>秒
       <input type="range" id="pv-play-sec-range" min="2" max="30" step="1" value="5" style="width:120px; vertical-align:middle;" oninput="changePvPlaybackDuration(this.value)">
-      <span id="pv-play-elapsed-lbl" style="margin-left:6px; color:#1e90ff;">0.0s / 5.0s</span>
+      <span id="pv-play-elapsed-lbl" style="margin-left: 6px; color:#1e90ff;">0.0s / 5.0s</span>
     </div>
-
-    <!-- マルチ用: 全員投票エリア (完了 or 再度編集) -->
     <div id="pv-multi-round-vote-box" style="display: none; margin-top:6px;">
-      <div style="font-size:12px; font-weight:bold; margin-bottom:4px;">この内容で完成にしますか？再度編集しますか？</div>
+      <div style="font-size: 12px; font-weight:bold; margin-bottom:4px;">この内容で完成にしますか? 再度編集しますか?</div>
       <div id="pv-round-vote-status" class="member-pill-list"></div>
-      <button type="button" class="pop-btn green" id="btn-round-done" onclick="submitRoundResultVote('done')">完了 (動画保存へ)</button>
+      <button type="button" class="pop-btn green" id="btn-round-done" onclick="submitRoundResultVote('done')">完了(動画保存へ)</button>
       <button type="button" class="pop-btn orange" id="btn-round-retry" onclick="submitRoundResultVote('retry')">再度編集を希望</button>
     </div>
-
-    <!-- 一人用: 選択エリア -->
     <div id="pv-single-decision-box" style="display: none; margin-top:6px;">
       <button type="button" class="pop-btn orange" onclick="hostChooseAddMore()">再度編集</button>
-      <button type="button" class="pop-btn green" id="btn-single-record-mp4" onclick="startFinalVideoExport()">完了 (動画保存)</button>
+      <button type="button" class="pop-btn green" id="btn-single-record-mp4" onclick="startFinalVideoExport()">完了(動画保存)</button>
     </div>
-
-    <!-- 最終保存エリア (全員完了後、各自で動画生成・保存) -->
     <div id="pv-final-save-box" style="display: none; margin-top:6px;">
       <div id="pv-mp4-status" style="font-size: 12px; font-weight:bold; color:#1e90ff; margin-bottom: 6px;"></div>
-      <button type="button" class="pop-btn green" id="btn-final-download" style="display:none;" onclick="chooseSaveLocationAndReturn()">動画データを保存 (タイトルへ)</button>
+      <button type="button" class="pop-btn green" id="btn-final-download" style="display: none;" onclick="chooseSaveLocationAndReturn()">動画データを保存(タイトルへ)</button>
       <button type="button" class="pop-btn gray" onclick="returnToTitleImmediately()">保存せず終了 (タイトルへ)</button>
     </div>
   </div>
 </div>
 
-<!-- 9. 保存後メニュー戻り確認ダイアログ -->
+<!-- 9.保存後メニュー戻り確認ダイアログ -->
 <div id="modal-saved-dialog" class="modal-bg">
   <div class="panel-card">
-    <div style="font-size:14px; font-weight:bold; margin-bottom:8px;">メニュー画面へ戻りますか?</div>
+    <div style="font-size:14px; font-weight: bold; margin-bottom:8px;">メニュー画面へ戻りますか?</div>
     <button type="button" class="pop-btn blue" style="padding:6px 18px; font-size:13px;" onclick="afterSaveChoice(true)">はい</button>
-    <button type="button" class="pop-btn gray" style="padding:6px 18px; font-size:13px;" onclick="afterSaveChoice(false)">いいえ</button>
+    <button type="button" class="pop-btn gray" style="padding: 6px 18px; font-size:13px;" onclick="afterSaveChoice(false)">いいえ</button>
   </div>
 </div>
 
 <script>
 (function() {
   "use strict";
-
-  var APP_VERSION = "Ver 2.0.0";
+  var APP_VERSION = "Ver 2.1.0";
   document.getElementById("app-version-badge").textContent = APP_VERSION;
 
   /* カラーパレット (250色)生成 */
@@ -1376,7 +1345,7 @@ body.is-pc #side-gui {
     }, 3000);
   }
 
-  /* メモリ解放ヘルパー (スマホクラッシュ防止) */
+  /* メモリ解放ヘルパー(スマホクラッシュ防止) */
   function disposeCanvas(c) {
     if (!c) return;
     try {
@@ -1385,20 +1354,30 @@ body.is-pc #side-gui {
     } catch (e) {}
   }
 
+  function trimUndoHistoryForMemory() {
+    var maxUndo = state.device === "mobile" ? 5 : 15;
+    while (state.undoList.length > maxUndo) {
+      state.undoList.shift();
+    }
+    if (state.device === "mobile") {
+      state.redoList = [];
+    }
+  }
+
   /* セッション保持データ & PeerJS 同期管理 */
   var MAX_STAMPS_PER_PLAYER = 10;
   var MAX_BG_PER_PLAYER = 3;
-  var registeredStamps = []; // { id, name, ownerPlayerId, ownerName, width, height, speed, scale, transparentColor, frameCanvases }
-  var bgAssets = [];         // { id, label, ownerPlayerId, ownerName, unitWidth, unitHeight, frameCount, speed, direction, stripCanvas }
+  var registeredStamps = [];
+  var bgAssets = [];
   var stampRegisteredInCurrentSession = false;
   var bgRegisteredInCurrentSession = false;
 
   /* PeerJS ネットワーク状態 */
   var ROOM_PREFIX = "wing-pv-v2-room-";
   var peerInstance = null;
-  var hostConns = {};        // host側: { peerId: conn }
-  var guestConn = null;      // guest側: conn
-  var roomMembers = [];      // [{ playerId, peerId, name, role, pvReady, pokeVote, roundVote }]
+  var hostConns = {};
+  var guestConn = null;
+  var roomMembers = [];
 
   var state = {
     device: "pc",
@@ -1416,10 +1395,10 @@ body.is-pc #side-gui {
     penSize: 4,
     eraserSize: 10,
     fillTol: 25,
-    gridon: false,
-    traceon: false,
-    canvasw: 480,
-    canvash: 300,
+    gridOn: false,
+    traceOn: false,
+    canvasW: 480,
+    canvasH: 300,
     frames: [],
     frameIdx: 0,
     undoList: [],
@@ -1434,7 +1413,19 @@ body.is-pc #side-gui {
   function isHost() {
     return state.playMode === "single" || state.role === "host";
   }
-
+  function hasConnectedGuests() {
+    if (state.playMode !== "multi" || state.role !== "host") return false;
+    var openCount = 0;
+    Object.keys(hostConns).forEach(function(pid) {
+      var c = hostConns[pid];
+      if (c && c.open) openCount++;
+    });
+    return openCount > 0;
+  }
+  function canUserLoadProject() {
+    if (state.playMode === "single") return true;
+    return state.role === "host";
+  }
   function getMyStampCount() {
     return registeredStamps.filter(function(s) { return s.ownerPlayerId === state.myPlayerId; }).length;
   }
@@ -1444,39 +1435,77 @@ body.is-pc #side-gui {
 
   function syncSingleSaveButtons() {
     var single = isSingleMode();
+    var hostAllowed = canUserLoadProject();
     var drawSaveBtn = document.getElementById("btn-single-save");
     if (drawSaveBtn) drawSaveBtn.style.display = "block";
+
     var menu2LoadBtn = document.getElementById("btn-menu2-load");
-    if (menu2LoadBtn) menu2LoadBtn.style.display = single ? "inline-block" : "none";
+    if (menu2LoadBtn) {
+      menu2LoadBtn.style.display = hostAllowed ? "inline-block" : "none";
+      menu2LoadBtn.textContent = single ? "ファイル読込" : "ファイル読込(ホスト)";
+    }
+
     var menu1LoadArea = document.getElementById("single-load-area");
-    if (menu1LoadArea) menu1LoadArea.style.display = "block";
+    if (menu1LoadArea) {
+      menu1LoadArea.style.display = hostAllowed ? "block" : "none";
+    }
   }
 
-  /* ImageData <-> 軽量圧縮DataURL 変換 */
+  window.triggerLoadProjectFile = function() {
+    if (!canUserLoadProject()) {
+      alert("セーブファイルの読み込みはホストまたは一人モードでのみ実行できます。");
+      return;
+    }
+    var input = document.getElementById("project-file-input");
+    if (!input) return;
+    input.value = "";
+    input.click();
+  };
+
+  window.handleProjectFileSelected = function(inputEl) {
+    var file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    window.loadProjectFromFile(file);
+  };
+
+  /* ImageData <-> 軽量 DataURL 変換 (スマホメモリ配慮) */
   function imageDataToDataURL(fd, quality) {
     var c = document.createElement("canvas");
     c.width = fd.width;
     c.height = fd.height;
-    c.getContext("2d").putImageData(fd, 0, 0);
-    var url = quality ? c.toDataURL("image/webp", quality) : c.toDataURL("image/png");
+    var ctx = c.getContext("2d");
+    ctx.putImageData(fd, 0, 0);
+    var url = (typeof quality === "number")
+      ? c.toDataURL("image/jpeg", quality)
+      : c.toDataURL("image/png");
     disposeCanvas(c);
     return url;
   }
 
   function dataURLToCanvas(url, w, h) {
     return new Promise(function(resolve) {
+      if (!url) {
+        var emptyC = document.createElement("canvas");
+        emptyC.width = w || 480;
+        emptyC.height = h || 300;
+        resolve(emptyC);
+        return;
+      }
       var img = new Image();
       img.onload = function() {
         var c = document.createElement("canvas");
         c.width = w || img.naturalWidth || 480;
         c.height = h || img.naturalHeight || 300;
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        var ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        img.src = "";
         resolve(c);
       };
       img.onerror = function() {
         var c = document.createElement("canvas");
         c.width = w || 480;
         c.height = h || 300;
+        img.src = "";
         resolve(c);
       };
       img.src = url;
@@ -1485,18 +1514,75 @@ body.is-pc #side-gui {
 
   function dataURLToImageData(url, w, h) {
     return dataURLToCanvas(url, w, h).then(function(c) {
-      var id = c.getContext("2d").getImageData(0, 0, c.width, c.height);
+      var ctx = c.getContext("2d", { willReadFrequently: true });
+      var id = ctx.getImageData(0, 0, c.width, c.height);
       disposeCanvas(c);
       return id;
+    });
+  }
+
+  /* ブロードキャスト用ペイロード生成 */
+  function serializeStampForSync(st) {
+    var urls = (st.frameCanvases || []).map(function(fc) {
+      return fc.toDataURL("image/png");
+    });
+    return {
+      id: st.id,
+      name: st.name,
+      ownerPlayerId: st.ownerPlayerId,
+      ownerName: st.ownerName,
+      width: st.width,
+      height: st.height,
+      speed: st.speed || 200,
+      scale: st.scale || 1.0,
+      transparentColor: st.transparentColor || null,
+      frameUrls: urls,
+      frames: urls
+    };
+  }
+
+  function serializeBgForSync(bg) {
+    return {
+      id: bg.id,
+      label: bg.label,
+      ownerPlayerId: bg.ownerPlayerId,
+      ownerName: bg.ownerName,
+      unitWidth: bg.unitWidth || 480,
+      unitHeight: bg.unitHeight || 300,
+      frameCount: bg.frameCount || 1,
+      speed: bg.speed || 200,
+      direction: bg.direction || "pos",
+      stripDataUrl: bg.stripCanvas ? bg.stripCanvas.toDataURL("image/png") : ""
+    };
+  }
+
+  function broadcastLoadedAssetsToGuests() {
+    if (!hasConnectedGuests()) return;
+    var delayStep = 0;
+    registeredStamps.forEach(function(st) {
+      var payload = { type: "stamp_share", stamp: serializeStampForSync(st) };
+      setTimeout(function() {
+        broadcastFromHost(payload);
+      }, delayStep);
+      delayStep += 80;
+    });
+    bgAssets.forEach(function(bg) {
+      var payload = { type: "bg_share", bg: serializeBgForSync(bg) };
+      setTimeout(function() {
+        broadcastFromHost(payload);
+      }, delayStep);
+      delayStep += 120;
     });
   }
 
   /* 本体へセーブファイルをダウンロード保存 */
   window.saveProjectToFile = function(silent) {
     try {
-      if (state.frames && state.frames.length > 0 && pCtx && document.getElementById("screen-draw").classList.contains("active")) {
-        state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
+      if (state.frames && state.frames.length > 0 && pCtx &&
+          document.getElementById("screen-draw").classList.contains("active")) {
+        state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
       }
+      var frameQuality = (state.device === "mobile" && registeredStamps.length + bgAssets.length >= 6) ? 0.88 : undefined;
       var payload = {
         app: "WING_PV",
         savedAt: new Date().toLocaleString("ja-JP"),
@@ -1510,15 +1596,15 @@ body.is-pc #side-gui {
           penSize: state.penSize,
           eraserSize: state.eraserSize,
           fillTol: state.fillTol,
-          gridon: state.gridon,
-          traceon: state.traceon,
-          canvasw: state.canvasw,
-          canvash: state.canvash,
+          gridOn: state.gridOn,
+          traceOn: state.traceOn,
+          canvasW: state.canvasW,
+          canvasH: state.canvasH,
           frameIdx: state.frameIdx,
           bgCondition: state.bgCondition,
           bgDirection: state.bgDirection
         },
-        frames: (state.frames || []).map(function(f) { return imageDataToDataURL(f); }),
+        frames: (state.frames || []).map(function(f) { return imageDataToDataURL(f, frameQuality); }),
         stamps: registeredStamps.map(function(st) {
           return {
             id: st.id,
@@ -1548,14 +1634,15 @@ body.is-pc #side-gui {
           };
         }),
         poke: {
-          slotIds: pokeSlotsData.map(function(bg) { return bg ? bg.id : ""; }),
-          scrollon: pokeScrollon,
-          scrollSpeed: pokeScrollSpeed,
-          axis: pokeAxis,
-          dir: pokeDir
+          slotIds: (window.pokeSlotsData || []).map(function(bg) { return bg ? bg.id : ""; }),
+          scrollOn: window.pokeScrollOn !== undefined ? window.pokeScrollOn : true,
+          scrollSpeed: window.pokeScrollSpeed || 3,
+          axis: window.pokeAxis || "h",
+          dir: window.pokeDir || "left"
         },
-        pvPlaybackSec: pvPlaybackSec
+        pvPlaybackSec: window.pvPlaybackSec || 5
       };
+
       var jsonStr = JSON.stringify(payload);
       var blob = new Blob([jsonStr], { type: "application/json" });
       var url = URL.createObjectURL(blob);
@@ -1573,9 +1660,14 @@ body.is-pc #side-gui {
     }
   };
 
-  /* セーブファイル(.json)の読み込み */
+  /* セーブファイル(.json)の読み込み（ホスト専用・接続有無で自動切替＆全員配信） */
   window.loadProjectFromFile = function(file) {
     if (!file) return;
+    if (!canUserLoadProject()) {
+      alert("ゲストはセーブファイルを読み込めません。ホストに操作してもらってください。");
+      return;
+    }
+
     var reader = new FileReader();
     reader.onload = async function(e) {
       try {
@@ -1584,13 +1676,19 @@ body.is-pc #side-gui {
           alert("WING お絵描きPVのセーブファイルではありません。");
           return;
         }
-        state.playMode = "single";
-        state.role = "host";
-        state.myPlayerId = 1;
 
-        var cw = (data.state && data.state.canvasw) || 480;
-        var ch = (data.state && data.state.canvash) || 300;
+        var keepMultiWithGuests = (state.playMode === "multi" && state.role === "host" && hasConnectedGuests());
+        if (!keepMultiWithGuests) {
+          state.playMode = "single";
+          state.role = "host";
+          state.myPlayerId = 1;
+          state.myPlayerName = state.myPlayerName || "プレイヤー1";
+        }
+
+        var cw = (data.state && data.state.canvasW) || 480;
+        var ch = (data.state && data.state.canvasH) || 300;
         if (data.state) {
+          state.device = data.state.device || state.device;
           state.gameMode = data.state.gameMode || "anim";
           state.transparentColor = data.state.transparentColor || null;
           state.drawColor = data.state.drawColor || "#000000";
@@ -1598,21 +1696,25 @@ body.is-pc #side-gui {
           state.penSize = data.state.penSize || 4;
           state.eraserSize = data.state.eraserSize || 10;
           state.fillTol = data.state.fillTol || 25;
-          state.gridon = !!data.state.gridon;
-          state.traceon = !!data.state.traceon;
+          state.gridOn = !!data.state.gridOn;
+          state.traceOn = !!data.state.traceOn;
           state.frameIdx = data.state.frameIdx || 0;
           state.bgCondition = data.state.bgCondition || "sequence";
           state.bgDirection = data.state.bgDirection || "pos";
         }
 
-        registeredStamps.forEach(function(s) { (s.frameCanvases || []).forEach(disposeCanvas); });
+        registeredStamps.forEach(function(s) {
+          (s.frameCanvases || []).forEach(disposeCanvas);
+        });
         registeredStamps = [];
+
         var rawStamps = data.stamps || [];
         for (var sIdx = 0; sIdx < rawStamps.length; sIdx++) {
           var st = rawStamps[sIdx];
           var stCanvases = [];
-          for (var sf = 0; sf < (st.frames || []).length; sf++) {
-            stCanvases.push(await dataURLToCanvas(st.frames[sf], st.width || cw, st.height || ch));
+          var srcFrames = st.frames || st.frameUrls || [];
+          for (var sf = 0; sf < srcFrames.length; sf++) {
+            stCanvases.push(await dataURLToCanvas(srcFrames[sf], st.width || cw, st.height || ch));
           }
           registeredStamps.push({
             id: st.id,
@@ -1628,8 +1730,11 @@ body.is-pc #side-gui {
           });
         }
 
-        bgAssets.forEach(function(b) { disposeCanvas(b.stripCanvas); });
+        bgAssets.forEach(function(b) {
+          disposeCanvas(b.stripCanvas);
+        });
         bgAssets = [];
+
         var rawBgs = data.bgs || [];
         for (var bIdx = 0; bIdx < rawBgs.length; bIdx++) {
           var bg = rawBgs[bIdx];
@@ -1645,6 +1750,7 @@ body.is-pc #side-gui {
               tmpImgs.push(await dataURLToImageData(bg.frames[bf], uw, uh));
             }
             stripCan = buildHorizontalStripCanvas(tmpImgs, uw, uh, null);
+            tmpImgs = [];
           }
           if (stripCan) {
             bgAssets.push({
@@ -1662,19 +1768,17 @@ body.is-pc #side-gui {
           }
         }
 
-        if (data.poke) {
-          pokeScrollon = data.poke.scrollon !== undefined ? !!data.poke.scrollon : true;
-          pokeScrollSpeed = data.poke.scrollSpeed || 3;
-          pokeAxis = data.poke.axis || "h";
-          pokeDir = data.poke.dir || "left";
-          if (Array.isArray(data.poke.slotIds)) {
-            pokeSlotsData = [0, 1, 2].map(function(i) {
-              var sid = data.poke.slotIds[i];
-              return bgAssets.find(function(b) { return b.id === sid; }) || null;
-            });
-          }
+        if (data.poke && Array.isArray(data.poke.slotIds)) {
+          window.pokeSlotsData = [0, 1, 2].map(function(i) {
+            var sid = data.poke.slotIds[i];
+            return bgAssets.find(function(b) { return b.id === sid; }) || null;
+          });
+          if (data.poke.scrollOn !== undefined) window.pokeScrollOn = !!data.poke.scrollOn;
+          if (data.poke.scrollSpeed) window.pokeScrollSpeed = data.poke.scrollSpeed;
+          if (data.poke.axis) window.pokeAxis = data.poke.axis;
+          if (data.poke.dir) window.pokeDir = data.poke.dir;
         }
-        if (data.pvPlaybackSec) {
+        if (data.pvPlaybackSec && typeof window.changePvPlaybackDuration === "function") {
           window.changePvPlaybackDuration(data.pvPlaybackSec);
         }
 
@@ -1689,22 +1793,33 @@ body.is-pc #side-gui {
           pCtx.putImageData(state.frames[state.frameIdx], 0, 0);
           state.undoList = [pCtx.getImageData(0, 0, cw, ch)];
           state.redoList = [];
+          trimUndoHistoryForMemory();
+          refreshFrameLabel();
         } else {
           startPaintSession();
         }
 
-        refreshFrameLabel();
         buildSidePalette();
         renderTraceOverlay();
         updateMenu2Status();
-        renderStampList();
+        if (typeof window.renderStampList === "function") {
+          window.renderStampList();
+        }
         syncSingleSaveButtons();
 
-        window.showScreen("screen-menu2");
-        document.getElementById("project-file-input").value = "";
-        alert("セーブデータを読み込みました! (" + (data.savedAt || "") + ")");
+        if (keepMultiWithGuests) {
+          broadcastLoadedAssetsToGuests();
+          window.showScreen("screen-menu2");
+          alert("セーブデータを読み込み、接続中のメンバー全員へ共有しました! (" + (data.savedAt || "") + ")");
+        } else {
+          window.showScreen("screen-menu2");
+          alert("セーブデータを読み込みました（他プレイヤー未接続のため一人モードで続行します）! (" + (data.savedAt || "") + ")");
+        }
       } catch (err) {
         alert("セーブデータの読み込みに失敗しました: " + err.message);
+      } finally {
+        var inp = document.getElementById("project-file-input");
+        if (inp) inp.value = "";
       }
     };
     reader.readAsText(file);
@@ -1714,14 +1829,12 @@ body.is-pc #side-gui {
     var active = document.querySelector(".screen.active");
     return active ? active.id : "screen-menu2";
   }
-
   function getEditorBaseBgHex() {
     if (state.gameMode === "anim" && state.transparentColor) {
       return state.transparentColor;
     }
     return "#ffffff";
   }
-
   function clearCanvasWithBaseBg(ctx, w, h) {
     var baseHex = getEditorBaseBgHex();
     ctx.save();
@@ -1731,9 +1844,7 @@ body.is-pc #side-gui {
     ctx.restore();
   }
 
-  /* =========================================================
-     PeerJS マルチプレイ通信 & ホスト主導進行エンジン
-     ========================================================= */
+  /* PeerJS マルチプレイ通信 & ホスト主導進行エンジン */
   var PEER_CONFIG = {
     debug: 1,
     config: {
@@ -1772,8 +1883,8 @@ body.is-pc #side-gui {
     roomMembers.forEach(function(m) {
       var pill = document.createElement("div");
       var extra = statusExtractor ? statusExtractor(m) : "";
-      pill.className = "member-pill" + (extra && extra.indexOf("完了") >= 0 || extra === "OK" ? " ready" : "");
-      var roleTag = m.role === "host" ? "👑" : "👤";
+      pill.className = "member-pill" + ((extra && extra.indexOf("完了") >= 0) || extra === "OK" ? " ready" : "");
+      var roleTag = m.role === "host" ? "[ホスト] " : "[ゲスト] ";
       pill.textContent = roleTag + m.name + (extra ? " [" + extra + "]" : "");
       box.appendChild(pill);
     });
@@ -1784,7 +1895,7 @@ body.is-pc #side-gui {
     renderMemberPills("guest-member-list");
     var waitLabel = document.getElementById("host-wait-label");
     if (waitLabel) {
-      waitLabel.textContent = "接続済み: " + roomMembers.length + " / " + state.playerCount + "人";
+      waitLabel.textContent = "接続済み: " + roomMembers.length + "/" + state.playerCount + "人";
     }
     var startBtn = document.getElementById("btn-host-start-game");
     if (startBtn) {
@@ -1792,10 +1903,8 @@ body.is-pc #side-gui {
     }
   }
 
-  /* ホスト側の受信処理 */
   function handleHostReceive(msg, fromPeerId) {
     if (!msg || typeof msg !== "object") return;
-
     if (msg.type === "join_hello") {
       var existing = roomMembers.find(function(m) { return m.peerId === fromPeerId; });
       if (!existing) {
@@ -1827,145 +1936,121 @@ body.is-pc #side-gui {
           playerCount: state.playerCount
         });
       }
-    }
-    else if (msg.type === "stamp_share" && msg.stamp) {
-      // 全員に転送し、ホスト自身もバックグラウンドで読込
+    } else if (msg.type === "stamp_share" && msg.stamp) {
       broadcastFromHost(msg, fromPeerId);
       ingestSharedStamp(msg.stamp);
-    }
-    else if (msg.type === "bg_share" && msg.bg) {
+    } else if (msg.type === "bg_share" && msg.bg) {
       broadcastFromHost(msg, fromPeerId);
       ingestSharedBg(msg.bg);
-    }
-    else if (msg.type === "pv_ready_toggle") {
+    } else if (msg.type === "pv_ready_toggle") {
       var mem = roomMembers.find(function(m) { return m.playerId === msg.playerId; });
       if (mem) mem.pvReady = !!msg.ready;
       broadcastFromHost({ type: "pv_ready_sync", members: roomMembers });
-      onPvReadyUpdated();
-    }
-    else if (msg.type === "poke_vote") {
+      if (typeof window.onPvReadyUpdated === "function") window.onPvReadyUpdated();
+    } else if (msg.type === "poke_vote") {
       var mem2 = roomMembers.find(function(m) { return m.playerId === msg.playerId; });
       if (mem2) mem2.pokeVote = msg.ok ? "OK" : "NO";
       broadcastFromHost({ type: "poke_vote_sync", members: roomMembers });
-      onPokeVoteUpdated();
-    }
-    else if (msg.type === "stamp_place_sync") {
+      if (typeof window.onPokeVoteUpdated === "function") window.onPokeVoteUpdated();
+    } else if (msg.type === "stamp_place_sync") {
       broadcastFromHost(msg, fromPeerId);
-      applyRemotePlacedStamp(msg.placed);
-    }
-    else if (msg.type === "stamp_move_sync") {
+      if (typeof window.applyRemotePlacedStamp === "function") window.applyRemotePlacedStamp(msg.placed);
+    } else if (msg.type === "stamp_move_sync") {
       broadcastFromHost(msg, fromPeerId);
-      applyRemoteMoveStamp(msg);
-    }
-    else if (msg.type === "round_vote") {
+      if (typeof window.applyRemoteMoveStamp === "function") window.applyRemoteMoveStamp(msg);
+    } else if (msg.type === "round_vote") {
       var mem3 = roomMembers.find(function(m) { return m.playerId === msg.playerId; });
-      if (mem3) mem3.roundVote = msg.choice; // "done" or "retry"
+      if (mem3) mem3.roundVote = msg.choice;
       broadcastFromHost({ type: "round_vote_sync", members: roomMembers });
-      onRoundVoteUpdated();
+      if (typeof window.onRoundVoteUpdated === "function") window.onRoundVoteUpdated();
     }
   }
 
-  /* ゲスト側の受信処理 */
   function handleGuestReceive(msg) {
     if (!msg || typeof msg !== "object") return;
-
     if (msg.type === "welcome") {
       state.myPlayerId = msg.assignedPlayerId || 2;
       roomMembers = msg.members || [];
       state.playerCount = msg.playerCount || 3;
-      document.getElementById("guest-wait-msg").textContent =
-        "ホストと接続しました！あなたは【" + state.myPlayerName + " (P" + state.myPlayerId + ")】です。";
+      var gw = document.getElementById("guest-wait-msg");
+      if (gw) {
+        gw.textContent = "ホストと接続しました! あなたは【" + state.myPlayerName + " (P" + state.myPlayerId + ")】です。";
+      }
       updateAllMemberLists();
-    }
-    else if (msg.type === "room_state") {
+    } else if (msg.type === "room_state") {
       roomMembers = msg.members || [];
       updateAllMemberLists();
-    }
-    else if (msg.type === "goto_menu2") {
+    } else if (msg.type === "goto_menu2") {
       window.showScreen("screen-menu2");
-      showSyncToast("ホストが素材制作メニューを開始しました！");
-    }
-    else if (msg.type === "stamp_share" && msg.stamp) {
+      showSyncToast("ホストが素材制作メニューを開始しました!");
+    } else if (msg.type === "stamp_share" && msg.stamp) {
       ingestSharedStamp(msg.stamp);
-    }
-    else if (msg.type === "bg_share" && msg.bg) {
+    } else if (msg.type === "bg_share" && msg.bg) {
       ingestSharedBg(msg.bg);
-    }
-    else if (msg.type === "pv_ready_sync") {
+    } else if (msg.type === "pv_ready_sync") {
       roomMembers = msg.members || [];
-      updatePvReadyUI();
-    }
-    else if (msg.type === "goto_poke_wait") {
+      if (typeof window.updatePvReadyUI === "function") window.updatePvReadyUI();
+    } else if (msg.type === "goto_poke_wait") {
       closeMultiWaitOverlay();
       document.getElementById("multi-wait-title").textContent = "ホストが背景割り当て・設定中...";
       document.getElementById("multi-wait-desc").textContent = "ホストが上段・中段・下段の背景とスクロール設定を行っています。そのままお待ちください。";
       document.getElementById("btn-multi-wait-cancel").style.display = "none";
       renderMemberPills("multi-wait-members");
       document.getElementById("modal-multi-wait-overlay").classList.add("open");
-    }
-    else if (msg.type === "poke_preview_broadcast") {
+    } else if (msg.type === "poke_preview_broadcast") {
       closeMultiWaitOverlay();
-      applyRemotePokePreview(msg);
-    }
-    else if (msg.type === "poke_vote_sync") {
+      if (typeof window.applyRemotePokePreview === "function") window.applyRemotePokePreview(msg);
+    } else if (msg.type === "poke_vote_sync") {
       roomMembers = msg.members || [];
-      updatePokeVoteUI();
-    }
-    else if (msg.type === "poke_vote_rejected") {
+      if (typeof window.updatePokeVoteUI === "function") window.updatePokeVoteUI();
+    } else if (msg.type === "poke_vote_rejected") {
       showSyncToast("NOが選択されたため、ホストが再調整します");
       document.getElementById("poke-vote-controls").style.display = "none";
       document.getElementById("multi-wait-title").textContent = "ホストが背景設定を再調整中...";
       document.getElementById("multi-wait-desc").textContent = "全員のOKが揃わなかったため、ホストが再調整しています。";
       document.getElementById("btn-multi-wait-cancel").style.display = "none";
       document.getElementById("modal-multi-wait-overlay").classList.add("open");
-    }
-    else if (msg.type === "goto_timer_wait") {
-      if (pokeTimer) clearInterval(pokeTimer);
+    } else if (msg.type === "goto_timer_wait") {
+      if (window.pokeTimer) clearInterval(window.pokeTimer);
       document.getElementById("multi-wait-title").textContent = "ホストが編集制限時間を決定中...";
-      document.getElementById("multi-wait-desc").textContent = "まもなくスタンプ配置編集がスタートします！";
+      document.getElementById("multi-wait-desc").textContent = "まもなくスタンプ配置編集がスタートします!";
       document.getElementById("btn-multi-wait-cancel").style.display = "none";
       renderMemberPills("multi-wait-members");
       document.getElementById("modal-multi-wait-overlay").classList.add("open");
-    }
-    else if (msg.type === "round_start") {
+    } else if (msg.type === "round_start") {
       closeMultiWaitOverlay();
       document.getElementById("modal-pv-round-result").classList.remove("open");
-      startPvEditingSession(msg.minutes || 1, true);
-    }
-    else if (msg.type === "stamp_place_sync") {
-      applyRemotePlacedStamp(msg.placed);
-    }
-    else if (msg.type === "stamp_move_sync") {
-      applyRemoteMoveStamp(msg);
-    }
-    else if (msg.type === "round_finish") {
-      finishPvEditingRound(true);
-    }
-    else if (msg.type === "round_vote_sync") {
+      if (typeof window.startPvEditingSession === "function") window.startPvEditingSession(msg.minutes || 1, true);
+    } else if (msg.type === "stamp_place_sync") {
+      if (typeof window.applyRemotePlacedStamp === "function") window.applyRemotePlacedStamp(msg.placed);
+    } else if (msg.type === "stamp_move_sync") {
+      if (typeof window.applyRemoteMoveStamp === "function") window.applyRemoteMoveStamp(msg);
+    } else if (msg.type === "round_finish") {
+      if (typeof window.finishPvEditingRound === "function") window.finishPvEditingRound(true);
+    } else if (msg.type === "round_vote_sync") {
       roomMembers = msg.members || [];
-      updateRoundVoteUI();
-    }
-    else if (msg.type === "round_retry_notice") {
+      if (typeof window.updateRoundVoteUI === "function") window.updateRoundVoteUI();
+    } else if (msg.type === "round_retry_notice") {
       showSyncToast("再度編集が希望されたため、ホストが時間設定を行います");
       document.getElementById("modal-pv-round-result").classList.remove("open");
-      if (resultLoopTimer) clearInterval(resultLoopTimer);
+      if (window.resultLoopTimer) clearInterval(window.resultLoopTimer);
       document.getElementById("multi-wait-title").textContent = "ホストが再編集の制限時間を設定中...";
       document.getElementById("multi-wait-desc").textContent = "再度編集を希望するメンバーがいたため、再編集の準備をしています。";
       document.getElementById("btn-multi-wait-cancel").style.display = "none";
       document.getElementById("modal-multi-wait-overlay").classList.add("open");
-    }
-    else if (msg.type === "all_done_save") {
-      enterFinalSavePhase();
+    } else if (msg.type === "all_done_save") {
+      if (typeof window.enterFinalSavePhase === "function") window.enterFinalSavePhase();
     }
   }
 
-  /* 受信した共有スタンプを裏側で軽量Canvas化して格納 */
+  /* 受信した共有スタンプを裏側で軽量 Canvas 化して格納 */
   async function ingestSharedStamp(stData) {
     if (!stData || !stData.id) return;
     if (registeredStamps.some(function(s) { return s.id === stData.id; })) return;
     var canvases = [];
-    for (var i = 0; i < (stData.frameUrls || []).length; i++) {
-      var c = await dataURLToCanvas(stData.frameUrls[i], stData.width, stData.height);
+    var urls = stData.frameUrls || stData.frames || [];
+    for (var i = 0; i < urls.length; i++) {
+      var c = await dataURLToCanvas(urls[i], stData.width || 480, stData.height || 300);
       canvases.push(c);
     }
     registeredStamps.push({
@@ -1973,19 +2058,19 @@ body.is-pc #side-gui {
       name: stData.name,
       ownerPlayerId: stData.ownerPlayerId,
       ownerName: stData.ownerName,
-      width: stData.width,
-      height: stData.height,
+      width: stData.width || 480,
+      height: stData.height || 300,
       speed: stData.speed || 200,
       scale: stData.scale || 1.0,
       transparentColor: stData.transparentColor || null,
       frameCanvases: canvases
     });
     updateMenu2Status();
-    renderStampList();
-    showSyncToast("📥 " + (stData.ownerName || "仲間") + "のスタンプ「" + stData.name + "」を受信しました");
+    if (typeof window.renderStampList === "function") window.renderStampList();
+    showSyncToast((stData.ownerName || "仲間") + "のスタンプ「" + stData.name + "」を受信しました");
   }
 
-  /* 受信した共有背景を裏側で軽量Canvas化して格納 */
+  /* 受信した共有背景を裏側で軽量 Canvas 化して格納 */
   async function ingestSharedBg(bgData) {
     if (!bgData || !bgData.id) return;
     if (bgAssets.some(function(b) { return b.id === bgData.id; })) return;
@@ -2005,7 +2090,7 @@ body.is-pc #side-gui {
       stripCanvas: stripCan
     });
     updateMenu2Status();
-    showSyncToast("📥 " + (bgData.ownerName || "仲間") + "の背景「" + bgData.label + "」を受信しました");
+    showSyncToast((bgData.ownerName || "仲間") + "の背景「" + bgData.label + "」を受信しました");
   }
 
   function closeMultiWaitOverlay() {
@@ -2024,19 +2109,22 @@ body.is-pc #side-gui {
 
   window.cancelMultiRoom = function() {
     cleanupPeer();
+    state.playMode = "single";
+    state.role = "host";
+    state.myPlayerId = 1;
+    syncSingleSaveButtons();
     window.showScreen("screen-multi-role");
   };
 
   function initPeerAsHost(pass) {
     cleanupPeer();
     if (typeof Peer === "undefined") {
-      alert("PeerJSライブラリの読み込みに失敗しました。通信環境を確認してください。");
+      alert("PeerJS ライブラリの読み込みに失敗しました。通信環境を確認してください。");
       return;
     }
     var roomId = ROOM_PREFIX + pass;
     document.getElementById("host-wait-label").textContent = "サーバーへ部屋登録中...";
     peerInstance = new Peer(roomId, PEER_CONFIG);
-
     peerInstance.on("open", function() {
       roomMembers = [{
         playerId: 1,
@@ -2049,7 +2137,6 @@ body.is-pc #side-gui {
       }];
       updateAllMemberLists();
     });
-
     peerInstance.on("connection", function(conn) {
       if (roomMembers.length >= state.playerCount) {
         conn.on("open", function() { conn.close(); });
@@ -2066,10 +2153,8 @@ body.is-pc #side-gui {
         broadcastFromHost({ type: "room_state", members: roomMembers, playerCount: state.playerCount });
       });
     });
-
     peerInstance.on("error", function(err) {
       if (err && err.type === "unavailable-id") {
-        // パス番号衝突時は自動で別番号を再生成
         var newPass = String(Math.floor(1000 + Math.random() * 9000));
         state.roomPass = newPass;
         document.getElementById("room-pass-text").textContent = newPass;
@@ -2083,56 +2168,49 @@ body.is-pc #side-gui {
   function initPeerAsGuest(pass, onStatus) {
     cleanupPeer();
     if (typeof Peer === "undefined") {
-      onStatus("PeerJSライブラリの読み込みに失敗しました。");
+      onStatus("PeerJS ライブラリの読み込みに失敗しました。");
       return;
     }
     var targetRoomId = ROOM_PREFIX + pass;
     peerInstance = new Peer(PEER_CONFIG);
     var connected = false;
     var timeoutTimer = null;
-
     peerInstance.on("open", function() {
-      onStatus("部屋 (" + pass + ") を検索して接続中...");
+      onStatus("部屋(" + pass + ")を検索して接続中...");
       var conn = peerInstance.connect(targetRoomId, { reliable: true });
       guestConn = conn;
-
       timeoutTimer = setTimeout(function() {
         if (!connected) {
           onStatus("接続タイムアウト: ホストの4桁番号が正しいか確認してください。");
           document.getElementById("btn-guest-connect").disabled = false;
         }
       }, 10000);
-
       conn.on("open", function() {
         connected = true;
         if (timeoutTimer) clearTimeout(timeoutTimer);
-        onStatus("ホストと接続完了！入室情報を送信中...");
+        onStatus("ホストと接続完了! 入室情報を送信中...");
         conn.send({
           type: "join_hello",
           name: state.myPlayerName
         });
       });
-
       conn.on("data", function(data) {
         handleGuestReceive(data);
       });
-
       conn.on("close", function() {
         onStatus("ホストとの接続が切断されました。");
       });
-
       conn.on("error", function() {
         onStatus("データ通信エラーが発生しました。");
       });
     });
-
     peerInstance.on("error", function(err) {
       if (timeoutTimer) clearTimeout(timeoutTimer);
       document.getElementById("btn-guest-connect").disabled = false;
       if (err && err.type === "peer-unavailable") {
-        onStatus("部屋 (" + pass + ") が見つかりません。ホストが部屋を作った後に接続してください。");
+        onStatus("部屋(" + pass + ") が見つかりません。ホストが部屋を作った後に接続してください。");
       } else {
-        onStatus("接続エラー (" + (err.type || "network") + "): もう一度お試しください。");
+        onStatus("接続エラー(" + (err.type || "network") + "): もう一度お試しください。");
       }
     });
   }
@@ -2157,12 +2235,14 @@ body.is-pc #side-gui {
           px[i + 3] = 0;
         }
       }
+      ctx.putImageData(copy, 0, 0);
+    } else {
+      ctx.putImageData(copy, 0, 0);
     }
-    ctx.putImageData(copy, 0, 0);
     return c;
   }
 
-  /* 最大3枚のキャンバスを横長1枚絵に隙間0で連結 */
+  /* 最大3枚のキャンバスを横長1枚絵に連結 */
   function buildHorizontalStripCanvas(framesArr, w, h, transHex) {
     var n = framesArr.length;
     var strip = document.createElement("canvas");
@@ -2188,17 +2268,18 @@ body.is-pc #side-gui {
 
   function updateMenu2Status() {
     var stEl = document.getElementById("menu2-status");
+    if (!stEl) return;
     if (isSingleMode()) {
       stEl.textContent = "登録スタンプ: " + registeredStamps.length + "/10個 | 登録背景: " + bgAssets.length + "/3個";
     } else {
       stEl.textContent =
-        "【" + state.myPlayerName + "】自分スタンプ: " + getMyStampCount() + "/10 (全体:" + registeredStamps.length + "個) | " +
-        "自分背景: " + getMyBgCount() + "/3 (全体:" + bgAssets.length + "個)";
+        "【" + state.myPlayerName + "】 自分スタンプ: " + getMyStampCount() + "/10 (全体:" + registeredStamps.length + "個) | " +
+        "自分背景:" + getMyBgCount() + "/3 (全体:" + bgAssets.length + "個)";
     }
-    updatePvReadyUI();
+    if (typeof window.updatePvReadyUI === "function") window.updatePvReadyUI();
   }
 
-  /* スマホ/PC 判別 & 縦画面チェック */
+  /* スマホ/PC 判別& 縦画面チェック */
   function detectInitialDevice() {
     var touch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
     var small = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 820;
@@ -2218,6 +2299,7 @@ body.is-pc #side-gui {
       document.getElementById("sw-mobile").className = "switch-btn active";
       document.getElementById("sw-pc").className = "switch-btn";
     }
+    trimUndoHistoryForMemory();
     checkPortraitOverlay();
     fitDrawCanvas();
   };
@@ -2249,7 +2331,6 @@ body.is-pc #side-gui {
     }
     var el = document.getElementById(id);
     if (el) el.classList.add("active");
-
     if (id === "screen-menu2") {
       updateMenu2Status();
       syncSingleSaveButtons();
@@ -2300,13 +2381,11 @@ body.is-pc #side-gui {
     capturePlayerName();
     window.showScreen("screen-host-count");
   };
-
   window.goGuestPassScreen = function() {
     capturePlayerName();
     document.getElementById("btn-guest-connect").disabled = false;
     window.showScreen("screen-guest-pass");
   };
-
   window.makeHostRoom = function() {
     state.role = "host";
     state.myPlayerId = 1;
@@ -2319,13 +2398,11 @@ body.is-pc #side-gui {
     initPeerAsHost(pass);
     window.showScreen("screen-host-wait");
   };
-
   window.hostStartMultiSession = function() {
     if (!isHost()) return;
     broadcastFromHost({ type: "goto_menu2" });
     window.showScreen("screen-menu2");
   };
-
   window.connectGuest = function() {
     var p = document.getElementById("input-pass").value.trim();
     if (!/^\d{4}$/.test(p)) {
@@ -2341,11 +2418,13 @@ body.is-pc #side-gui {
       document.getElementById("guest-wait-msg").textContent = statusText;
     });
   };
-
   window.backFromMenu2 = function() {
     if (!isSingleMode()) {
-      if (!confirm("マルチプレイの接続を終了してモード選択へ戻りますか？")) return;
+      if (!confirm("マルチプレイの接続を終了してモード選択へ戻りますか?")) return;
       cleanupPeer();
+      state.playMode = "single";
+      state.role = "host";
+      state.myPlayerId = 1;
     }
     window.showScreen("screen-menu1");
   };
@@ -2402,14 +2481,12 @@ body.is-pc #side-gui {
     }
   };
 
-  /* =========================================================
-     お絵描き・GUI
-     ========================================================= */
+  /* お絵描き・GUI */
   var pCanvas = document.getElementById("paint-canvas");
   var pCtx = pCanvas.getContext("2d", { willReadFrequently: true });
   var tCanvas = document.getElementById("trace-overlay-canvas");
-  var tCtx = tCanvas.getContext("2d");
   var gCanvas = document.getElementById("grid-overlay-canvas");
+  var tCtx = tCanvas.getContext("2d");
   var gCtx = gCanvas.getContext("2d");
   var cBox = document.getElementById("canvas-box");
 
@@ -2418,8 +2495,8 @@ body.is-pc #side-gui {
   }
 
   function setCanvasDimensions(w, h) {
-    state.canvasw = w;
-    state.canvash = h;
+    state.canvasW = w;
+    state.canvasH = h;
     pCanvas.width = w; pCanvas.height = h;
     pCanvas.style.width = w + "px"; pCanvas.style.height = h + "px";
     tCanvas.width = w; tCanvas.height = h;
@@ -2433,14 +2510,13 @@ body.is-pc #side-gui {
   }
 
   function startPaintSession() {
-    state.traceon = false;
+    state.traceOn = false;
     document.getElementById("btn-tool-trace").classList.remove("selected");
     document.getElementById("lbl-trace").textContent = "OFF";
     tCanvas.classList.remove("show");
-
     setCanvasDimensions(480, 300);
-    clearCanvasWithBaseBg(pCtx, state.canvasw, state.canvash);
-    var initImg = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
+    clearCanvasWithBaseBg(pCtx, state.canvasW, state.canvasH);
+    var initImg = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
     state.frames = [initImg];
     state.frameIdx = 0;
     state.undoList = [initImg];
@@ -2455,17 +2531,17 @@ body.is-pc #side-gui {
   }
 
   window.toggleTraceMode = function() {
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
-    state.traceon = !state.traceon;
-    document.getElementById("btn-tool-trace").classList.toggle("selected", state.traceon);
-    document.getElementById("lbl-trace").textContent = state.traceon ? "ON" : "OFF";
-    tCanvas.classList.toggle("show", state.traceon);
+    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
+    state.traceOn = !state.traceOn;
+    document.getElementById("btn-tool-trace").classList.toggle("selected", state.traceOn);
+    document.getElementById("lbl-trace").textContent = state.traceOn ? "ON" : "OFF";
+    tCanvas.classList.toggle("show", state.traceOn);
     renderTraceOverlay();
   };
 
   function renderTraceOverlay() {
-    tCtx.clearRect(0, 0, state.canvasw, state.canvash);
-    if (!state.traceon || state.frameIdx <= 0) return;
+    tCtx.clearRect(0, 0, state.canvasW, state.canvasH);
+    if (!state.traceOn || state.frameIdx <= 0) return;
     var fd = state.frames[state.frameIdx - 1];
     if (!fd) return;
     var tmpCan = createTransparentFrameCanvas(fd, getEditorBaseBgHex());
@@ -2575,8 +2651,8 @@ body.is-pc #side-gui {
   }
 
   function drawGrid() {
-    var w = state.canvasw;
-    var h = state.canvash;
+    var w = state.canvasW;
+    var h = state.canvasH;
     var step = 60;
     gCtx.clearRect(0, 0, w, h);
     gCtx.strokeStyle = "rgba(0, 0, 0, 0.35)";
@@ -2591,16 +2667,15 @@ body.is-pc #side-gui {
   }
 
   window.toggleGrid = function() {
-    state.gridon = !state.gridon;
-    gCanvas.style.display = state.gridon ? "block" : "none";
-    document.getElementById("btn-tool-grid").classList.toggle("selected", state.gridon);
+    state.gridOn = !state.gridOn;
+    gCanvas.style.display = state.gridOn ? "block" : "none";
+    document.getElementById("btn-tool-grid").classList.toggle("selected", state.gridOn);
   };
 
   function pushUndo() {
-    var snap = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
+    var snap = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
     state.undoList.push(snap);
-    var maxUndo = state.device === "mobile" ? 10 : 20;
-    while (state.undoList.length > maxUndo) state.undoList.shift();
+    trimUndoHistoryForMemory();
     state.redoList = [];
     state.frames[state.frameIdx] = snap;
     renderTraceOverlay();
@@ -2609,7 +2684,9 @@ body.is-pc #side-gui {
   window.doUndo = function() {
     if (state.undoList.length <= 1) return;
     var cur = state.undoList.pop();
-    state.redoList.push(cur);
+    if (state.device !== "mobile") {
+      state.redoList.push(cur);
+    }
     var prev = state.undoList[state.undoList.length - 1];
     pCtx.putImageData(prev, 0, 0);
     state.frames[state.frameIdx] = prev;
@@ -2620,6 +2697,7 @@ body.is-pc #side-gui {
     if (state.redoList.length === 0) return;
     var nxt = state.redoList.pop();
     state.undoList.push(nxt);
+    trimUndoHistoryForMemory();
     pCtx.putImageData(nxt, 0, 0);
     state.frames[state.frameIdx] = nxt;
     renderTraceOverlay();
@@ -2638,7 +2716,7 @@ body.is-pc #side-gui {
     var aw = cArea.clientWidth - 12;
     var ah = cArea.clientHeight - 12;
     if (aw <= 0 || ah <= 0) return;
-    fitScale = Math.min(aw / state.canvasw, ah / state.canvash, 1.5);
+    fitScale = Math.min(aw / state.canvasW, ah / state.canvasH, 1.5);
     window.resetCanvasView();
   }
   function applyCanvasScale() {
@@ -2652,13 +2730,13 @@ body.is-pc #side-gui {
   function toLocalXY(cx, cy) {
     var r = pCanvas.getBoundingClientRect();
     return {
-      x: Math.floor((cx - r.left) * (state.canvasw / r.width)),
-      y: Math.floor((cy - r.top) * (state.canvash / r.height))
+      x: Math.floor((cx - r.left) * (state.canvasW / r.width)),
+      y: Math.floor((cy - r.top) * (state.canvasH / r.height))
     };
   }
 
   function strokeStart(x, y) {
-    if (x < 0 || x >= state.canvasw || y < 0 || y >= state.canvash) return;
+    if (x < 0 || x >= state.canvasW || y < 0 || y >= state.canvasH) return;
     if (state.tool === "fill") {
       floodFillCanvas(x, y, state.drawColor, state.fillTol);
       pushUndo();
@@ -2726,6 +2804,7 @@ body.is-pc #side-gui {
       userScale = Math.min(Math.max(0.6, pinchStartScale * (d / pinchStartDist)), 4);
       applyCanvasScale();
     } else if (e.touches.length === 1 && drawing) {
+      e.preventDefault();
       var pt = toLocalXY(e.touches[0].clientX, e.touches[0].clientY);
       strokeMove(pt.x, pt.y);
     }
@@ -2755,8 +2834,8 @@ body.is-pc #side-gui {
   }, { passive: false });
 
   function floodFillCanvas(sx, sy, hex, tol) {
-    var w = state.canvasw;
-    var h = state.canvash;
+    var w = state.canvasW;
+    var h = state.canvasH;
     var img = pCtx.getImageData(0, 0, w, h);
     var d = img.data;
     var sp = (sy * w + sx) * 4;
@@ -2786,32 +2865,32 @@ body.is-pc #side-gui {
     pCtx.putImageData(img, 0, 0);
   }
 
-  /* 枚数管理・プレビュー・登録＆都度Peer共有 */
+  /* 枚数管理・プレビュー */
   function refreshFrameLabel() {
     var maxF = getMaxFramesForMode();
-    document.getElementById("frame-info").textContent = (state.frameIdx + 1) + "枚目 (全" + state.frames.length + "枚 / 最大" + maxF + "枚)";
+    document.getElementById("frame-info").textContent = (state.frameIdx + 1) + "枚目(全" + state.frames.length + "枚 / 最大" + maxF + "枚)";
     document.getElementById("btn-next-page").disabled = (state.frameIdx >= maxF - 1);
   }
 
   window.goNextFrame = function() {
     var maxF = getMaxFramesForMode();
     if (state.frameIdx >= maxF - 1) return;
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
+    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
     state.frameIdx++;
     if (state.frames[state.frameIdx]) {
       pCtx.putImageData(state.frames[state.frameIdx], 0, 0);
     } else {
-      clearCanvasWithBaseBg(pCtx, state.canvasw, state.canvash);
-      state.frames.push(pCtx.getImageData(0, 0, state.canvasw, state.canvash));
+      clearCanvasWithBaseBg(pCtx, state.canvasW, state.canvasH);
+      state.frames.push(pCtx.getImageData(0, 0, state.canvasW, state.canvasH));
     }
-    state.undoList = [pCtx.getImageData(0, 0, state.canvasw, state.canvash)];
+    state.undoList = [pCtx.getImageData(0, 0, state.canvasW, state.canvasH)];
     state.redoList = [];
     refreshFrameLabel();
     renderTraceOverlay();
   };
 
   window.savePNG = function() {
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
+    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
     var outCan = (state.gameMode === "anim" && state.transparentColor)
       ? createTransparentFrameCanvas(state.frames[state.frameIdx], state.transparentColor)
       : pCanvas;
@@ -2823,8 +2902,17 @@ body.is-pc #side-gui {
     document.getElementById("modal-saved-dialog").classList.add("open");
   };
 
+  window.afterSaveChoice = function(goMenu) {
+    document.getElementById("modal-saved-dialog").classList.remove("open");
+    if (goMenu) {
+      state.undoList = [];
+      state.redoList = [];
+      window.showScreen("screen-menu2");
+    }
+  };
+
   window.onDrawDoneClicked = function() {
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
+    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
     if (state.gameMode === "bg" && state.frames.length < 1) {
       alert("背景は1枚以上描いてから完了を押してください。");
       return;
@@ -2836,10 +2924,6 @@ body.is-pc #side-gui {
   var playIdx = 0;
   var playMs = 200;
   var scrollOffset = 0;
-  var croppingActive = false;
-  var cropRatio = 0.65;
-  var cropPinchDist = 0;
-  var cropPinchRatio = 0.65;
   var previewCachedCanvases = [];
   var previewCachedStrip = null;
 
@@ -2853,16 +2937,15 @@ body.is-pc #side-gui {
   function syncPreviewCanvasSize() {
     var pv = document.getElementById("preview-stage");
     var isBgStrip = (state.gameMode === "bg" && state.bgCondition === "sequence");
-    var pw = isBgStrip ? (state.canvasw * state.frames.length) : state.canvasw;
-    var ph = state.canvash;
+    var pw = isBgStrip ? (state.canvasW * state.frames.length) : state.canvasW;
+    var ph = state.canvasH;
     pv.width = pw;
     pv.height = ph;
     document.getElementById("preview-crop-area").style.aspectRatio = pw + "/" + ph;
   }
 
   window.openAnimPreview = function() {
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
-    cancelCropSize();
+    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasW, state.canvasH);
     playIdx = 0;
     scrollOffset = 0;
     var isBg = (state.gameMode === "bg");
@@ -2872,13 +2955,12 @@ body.is-pc #side-gui {
     syncPreviewCanvasSize();
     document.getElementById("preview-modal-title").textContent = isBg
       ? "背景プレビュー (" + state.frames.length + "枚横長)"
-      : "アニメーションプレビュー (透過確認)";
+      : "アニメーションプレビュー(透過確認)";
     document.getElementById("bg-anim-options").style.display = isBg ? "block" : "none";
     document.getElementById("btn-pv-crop").style.display = isBg ? "none" : "inline-block";
     document.getElementById("btn-pv-stamp").style.display = isBg ? "none" : "inline-block";
     document.getElementById("btn-pv-bg-reg").style.display = isBg ? "inline-block" : "none";
     document.getElementById("btn-pv-gif").style.display = isBg ? "inline-block" : "none";
-
     if (isBg) {
       window.setBgCondition("sequence");
       window.setBgDirection(state.bgDirection);
@@ -2905,7 +2987,6 @@ body.is-pc #side-gui {
   };
 
   window.closeAnimPreview = function() {
-    cancelCropSize();
     if (timerId) clearInterval(timerId);
     clearPreviewCaches();
     document.getElementById("modal-preview").classList.remove("open");
@@ -2928,7 +3009,6 @@ body.is-pc #side-gui {
   window.forceCompletePreviewSession = function() {
     document.getElementById("modal-unsaved-warn").classList.remove("open");
     window.closeAnimPreview();
-    // メモリ軽量化: 描き終えた作業用Undo配列を解放
     state.undoList = [];
     state.redoList = [];
     updateMenu2Status();
@@ -2947,16 +3027,14 @@ body.is-pc #side-gui {
     var sh = sourceCan.height;
     if (sw <= 0 || sh <= 0 || boxW <= 0 || boxH <= 0) return;
     var scale = (axis === "h") ? (boxH / sh) : (boxW / sw);
-    var tileW = Math.max(1, Math.round(sw * scale));
     var tileH = Math.max(1, Math.round(sh * scale));
+    var tileW = Math.max(1, Math.round(sw * scale));
     var baseOffsetX = (axis === "h") ? 0 : Math.floor((boxW - tileW) / 2);
     var baseOffsetY = (axis === "v") ? 0 : Math.floor((boxH - tileH) / 2);
-
     ctx.save();
     ctx.beginPath();
     ctx.rect(boxX, boxY, boxW, boxH);
     ctx.clip();
-
     if (axis === "h") {
       var stepX = tileW;
       var modX = ((Math.floor(offsetVal) % stepX) + stepX) % stepX;
@@ -2989,7 +3067,7 @@ body.is-pc #side-gui {
     previewCachedCanvases = state.frames.map(function(fd) {
       return createTransparentFrameCanvas(fd, state.transparentColor);
     });
-    previewCachedStrip = buildHorizontalStripCanvas(state.frames, state.canvasw, state.canvash, state.transparentColor);
+    previewCachedStrip = buildHorizontalStripCanvas(state.frames, state.canvasW, state.canvasH, state.transparentColor);
     var intervalMs = (state.gameMode === "bg" && state.bgCondition !== "sequence") ? 40 : playMs;
 
     function step() {
@@ -3011,1400 +3089,92 @@ body.is-pc #side-gui {
             : (state.bgCondition === "vertical" ? "up" : "left")
         );
       } else {
-        pc.clearRect(0, 0, pv.width, pv.height);
-        if (previewCachedCanvases[playIdx]) {
-          pc.drawImage(previewCachedCanvases[playIdx], 0, 0);
+        if (previewCachedCanvases.length > 0) {
+          playIdx = playIdx % previewCachedCanvases.length;
+          pc.clearRect(0, 0, pv.width, pv.height);
+          pc.drawImage(previewCachedCanvases[playIdx], 0, 0, pv.width, pv.height);
+          playIdx = (playIdx + 1) % previewCachedCanvases.length;
         }
-        playIdx = (playIdx + 1) % previewCachedCanvases.length;
       }
     }
     step();
     timerId = setInterval(step, intervalMs);
   }
 
-  /* サイズ切り抜き調整 */
-  window.startCropSizeMode = function() {
-    croppingActive = true;
-    cropRatio = 0.65;
-    updateCropRectVisual();
-    document.getElementById("crop-confirm-bar").classList.add("active");
-  };
-  function updateCropRectVisual() {
-    var rectEl = document.getElementById("crop-dashed-rect");
-    rectEl.classList.add("active");
-    var wPct = cropRatio * 100;
-    var hPct = cropRatio * 100;
-    rectEl.style.width = wPct + "%";
-    rectEl.style.height = hPct + "%";
-    rectEl.style.left = ((100 - wPct) / 2) + "%";
-    rectEl.style.top = ((100 - hPct) / 2) + "%";
-  }
-  window.cancelCropSize = function() {
-    croppingActive = false;
-    document.getElementById("crop-dashed-rect").classList.remove("active");
-    document.getElementById("crop-confirm-bar").classList.remove("active");
-  };
-
-  var cropAreaEl = document.getElementById("preview-crop-area");
-  cropAreaEl.addEventListener("touchstart", function(e) {
-    if (!croppingActive) return;
-    if (e.touches.length === 2) {
-      e.preventDefault();
-      var dx = e.touches[0].clientX - e.touches[1].clientX;
-      var dy = e.touches[0].clientY - e.touches[1].clientY;
-      cropPinchDist = Math.sqrt(dx * dx + dy * dy);
-      cropPinchRatio = cropRatio;
-    }
-  }, { passive: false });
-  cropAreaEl.addEventListener("touchmove", function(e) {
-    if (!croppingActive) return;
-    if (e.touches.length === 2 && cropPinchDist > 0) {
-      e.preventDefault();
-      var dx = e.touches[0].clientX - e.touches[1].clientX;
-      var dy = e.touches[0].clientY - e.touches[1].clientY;
-      var d = Math.sqrt(dx * dx + dy * dy);
-      cropRatio = Math.min(Math.max(0.25, cropPinchRatio * (d / cropPinchDist)), 1.0);
-      updateCropRectVisual();
-    }
-  }, { passive: false });
-  cropAreaEl.addEventListener("touchend", function(e) {
-    if (e.touches.length < 2) cropPinchDist = 0;
-  });
-  cropAreaEl.addEventListener("wheel", function(e) {
-    if (!croppingActive) return;
-    e.preventDefault();
-    cropRatio = Math.min(Math.max(0.25, cropRatio - e.deltaY * 0.001), 1.0);
-    updateCropRectVisual();
-  }, { passive: false });
-
-  window.applyCropSize = function() {
-    if (!croppingActive) return;
-    var oldW = state.canvasw;
-    var oldH = state.canvash;
-    var newW = Math.max(24, Math.round(oldW * cropRatio));
-    var newH = Math.max(24, Math.round(oldH * cropRatio));
-    var sx = Math.floor((oldW - newW) / 2);
-    var sy = Math.floor((oldH - newH) / 2);
-
-    var srcCanvas = document.createElement("canvas");
-    srcCanvas.width = oldW; srcCanvas.height = oldH;
-    var srcCtx = srcCanvas.getContext("2d");
-
-    var dstCanvas = document.createElement("canvas");
-    dstCanvas.width = newW; dstCanvas.height = newH;
-    var dstCtx = dstCanvas.getContext("2d");
-
-    var croppedFrames = [];
-    for (var i = 0; i < state.frames.length; i++) {
-      srcCtx.clearRect(0, 0, oldW, oldH);
-      srcCtx.putImageData(state.frames[i], 0, 0);
-      clearCanvasWithBaseBg(dstCtx, newW, newH);
-      dstCtx.drawImage(srcCanvas, sx, sy, newW, newH, 0, 0, newW, newH);
-      croppedFrames.push(dstCtx.getImageData(0, 0, newW, newH));
-    }
-    disposeCanvas(srcCanvas);
-    disposeCanvas(dstCanvas);
-
-    state.frames = croppedFrames;
-    setCanvasDimensions(newW, newH);
-    syncPreviewCanvasSize();
-    state.frameIdx = Math.min(state.frameIdx, state.frames.length - 1);
-    var curFrame = state.frames[state.frameIdx] || state.frames[0];
-    pCtx.putImageData(curFrame, 0, 0);
-    state.undoList = [curFrame];
-    state.redoList = [];
-    cancelCropSize();
-    fitDrawCanvas();
-    runPreviewLoop();
-    alert("サイズを " + newW + "x" + newH + "px に変更しました!");
-  };
-
-  /* スタンプ登録 & 即座に他プレイヤーへ軽量転送 */
+  /* スタンプ登録・背景登録 */
   window.registerStamp = function() {
     if (getMyStampCount() >= MAX_STAMPS_PER_PLAYER) {
-      alert("スタンプ登録は1人最大" + MAX_STAMPS_PER_PLAYER + "個までです。");
+      alert("スタンプは1人最大" + MAX_STAMPS_PER_PLAYER + "個まで登録できます。");
       return;
     }
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
     var frameCanvases = state.frames.map(function(fd) {
       return createTransparentFrameCanvas(fd, state.transparentColor);
     });
-    var frameUrls = frameCanvases.map(function(fc) {
-      return fc.toDataURL("image/png");
-    });
-    var myNum = getMyStampCount() + 1;
-    var stampObj = {
-      id: "stamp_p" + state.myPlayerId + "_" + myNum + "_" + Date.now(),
-      name: state.myPlayerName + "のスタンプ" + myNum,
+    var stObj = {
+      id: "stamp_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      name: "スタンプ" + (getMyStampCount() + 1),
       ownerPlayerId: state.myPlayerId,
       ownerName: state.myPlayerName,
-      width: state.canvasw,
-      height: state.canvash,
+      width: state.canvasW,
+      height: state.canvasH,
       speed: playMs,
       scale: 1.0,
       transparentColor: state.transparentColor,
       frameCanvases: frameCanvases
     };
-    registeredStamps.push(stampObj);
+    registeredStamps.push(stObj);
     stampRegisteredInCurrentSession = true;
     updateMenu2Status();
-
-    // マルチ時は都度全員に共有転送して裏側で読み込ませる
     if (state.playMode === "multi") {
-      var sharePayload = {
-        type: "stamp_share",
-        stamp: {
-          id: stampObj.id,
-          name: stampObj.name,
-          ownerPlayerId: stampObj.ownerPlayerId,
-          ownerName: stampObj.ownerName,
-          width: stampObj.width,
-          height: stampObj.height,
-          speed: stampObj.speed,
-          scale: stampObj.scale,
-          transparentColor: stampObj.transparentColor,
-          frameUrls: frameUrls
-        }
-      };
       if (state.role === "host") {
-        broadcastFromHost(sharePayload);
+        broadcastFromHost({ type: "stamp_share", stamp: serializeStampForSync(stObj) });
       } else {
-        sendToHost(sharePayload);
+        sendToHost({ type: "stamp_share", stamp: serializeStampForSync(stObj) });
       }
     }
-    alert("「" + stampObj.name + "」を登録し、全員に共有しました! (" + myNum + "/" + MAX_STAMPS_PER_PLAYER + "個)");
+    alert("「" + stObj.name + "」を登録しました!");
   };
 
-  /* 背景登録 & 即座に他プレイヤーへ軽量転送 */
   window.registerBackgroundAsset = function() {
     if (getMyBgCount() >= MAX_BG_PER_PLAYER) {
-      alert("背景登録は1人最大" + MAX_BG_PER_PLAYER + "個までです。");
+      alert("背景は1人最大" + MAX_BG_PER_PLAYER + "個まで登録できます。");
       return;
     }
-    state.frames[state.frameIdx] = pCtx.getImageData(0, 0, state.canvasw, state.canvash);
-    var stripCanvas = buildHorizontalStripCanvas(state.frames, state.canvasw, state.canvash, null);
-    var stripUrl = stripCanvas.toDataURL("image/png");
-    var myNum = getMyBgCount() + 1;
+    var stripCan = buildHorizontalStripCanvas(state.frames, state.canvasW, state.canvasH, null);
     var bgObj = {
-      id: "bg_p" + state.myPlayerId + "_" + myNum + "_" + Date.now(),
-      label: state.myPlayerName + "の背景" + myNum + " (" + state.frames.length + "枚横長)",
+      id: "bg_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      label: "背景" + (getMyBgCount() + 1),
       ownerPlayerId: state.myPlayerId,
       ownerName: state.myPlayerName,
-      unitWidth: state.canvasw,
-      unitHeight: state.canvash,
+      unitWidth: state.canvasW,
+      unitHeight: state.canvasH,
       frameCount: state.frames.length,
       speed: playMs,
       direction: state.bgDirection,
-      stripCanvas: stripCanvas
+      stripCanvas: stripCan
     };
     bgAssets.push(bgObj);
     bgRegisteredInCurrentSession = true;
     updateMenu2Status();
-
-    // マルチ時は都度全員に共有転送して裏側で読み込ませる
     if (state.playMode === "multi") {
-      var sharePayload = {
-        type: "bg_share",
-        bg: {
-          id: bgObj.id,
-          label: bgObj.label,
-          ownerPlayerId: bgObj.ownerPlayerId,
-          ownerName: bgObj.ownerName,
-          unitWidth: bgObj.unitWidth,
-          unitHeight: bgObj.unitHeight,
-          frameCount: bgObj.frameCount,
-          speed: bgObj.speed,
-          direction: bgObj.direction,
-          stripDataUrl: stripUrl
-        }
-      };
       if (state.role === "host") {
-        broadcastFromHost(sharePayload);
+        broadcastFromHost({ type: "bg_share", bg: serializeBgForSync(bgObj) });
       } else {
-        sendToHost(sharePayload);
+        sendToHost({ type: "bg_share", bg: serializeBgForSync(bgObj) });
       }
     }
-    alert("「" + bgObj.label + "」を登録し、全員に共有しました! (" + myNum + "/" + MAX_BG_PER_PLAYER + "個)");
-  };
-
-  function encodeSimpleAnimatedGif(frameCanvases, delayMs) {
-    var w = frameCanvases[0].width;
-    var h = frameCanvases[0].height;
-    var delayCs = Math.max(2, Math.round(delayMs / 10));
-    var out = [];
-    function pushStr(s) {
-      for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 0xff);
-    }
-    function push16(n) {
-      out.push(n & 0xff, (n >> 8) & 0xff);
-    }
-    pushStr("GIF89a");
-    push16(w); push16(h);
-    out.push(0x80, 0x00, 0x00);
-    out.push(0x00, 0x00, 0x00);
-    out.push(0xff, 0xff, 0xff);
-    out.push(0x21, 0xff, 0x0b);
-    pushStr("NETSCAPE2.0");
-    out.push(0x03, 0x01); push16(0); out.push(0x00);
-
-    for (var f = 0; f < frameCanvases.length; f++) {
-      var img = frameCanvases[f].getContext("2d").getImageData(0, 0, w, h).data;
-      var indices = new Uint8Array(w * h);
-      for (var p = 0, idx = 0; p < img.length; p += 4, idx++) {
-        var lum = (img[p] + img[p + 1] + img[p + 2]) / 3;
-        indices[idx] = lum >= 128 ? 1 : 0;
-      }
-      out.push(0x21, 0xf9, 0x04, 0x04);
-      push16(delayCs);
-      out.push(0x00, 0x00);
-      out.push(0x2c);
-      push16(0); push16(0); push16(w); push16(h);
-      out.push(0x00);
-      var minCode = 2;
-      var clearCode = 1 << minCode;
-      var endCode = clearCode + 1;
-      var codeSize = minCode + 1;
-      out.push(minCode);
-      var bitBuf = 0, bitLen = 0, subBlock = [];
-      function flushSubBlocks() {
-        for (var i = 0; i < subBlock.length; i += 255) {
-          var chunk = subBlock.slice(i, i + 255);
-          out.push(chunk.length);
-          for (var j = 0; j < chunk.length; j++) out.push(chunk[j]);
-        }
-        subBlock = [];
-      }
-      function writeCode(code, size) {
-        bitBuf |= (code << bitLen);
-        bitLen += size;
-        while (bitLen >= 8) {
-          subBlock.push(bitBuf & 0xff);
-          bitBuf >>= 8;
-          bitLen -= 8;
-        }
-      }
-      writeCode(clearCode, codeSize);
-      for (var i = 0; i < indices.length; i++) {
-        writeCode(indices[i] & 1, codeSize);
-        if (i > 0 && i % 240 === 0) writeCode(clearCode, codeSize);
-      }
-      writeCode(endCode, codeSize);
-      if (bitLen > 0) subBlock.push(bitBuf & 0xff);
-      flushSubBlocks();
-      out.push(0x3b);
-    }
-    return new Blob([new Uint8Array(out)], { type: "image/gif" });
-  }
-
-  window.saveBackgroundGIF = function() {
-    var fCanvases = state.frames.map(function(fd) {
-      return createTransparentFrameCanvas(fd, state.transparentColor);
-    });
-    var blob = encodeSimpleAnimatedGif(fCanvases, playMs);
-    fCanvases.forEach(disposeCanvas);
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.download = "wing_bg_" + state.frames.length + "frames.gif";
-    a.href = url;
-    a.click();
-    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
-    document.getElementById("modal-saved-dialog").classList.add("open");
+    alert("「" + bgObj.label + "」を登録しました!");
   };
 
   window.savePreviewAsset = function() {
-    var w = state.canvasw;
-    var h = state.canvash;
-    var n = state.frames.length;
-    if (state.gameMode === "bg") {
-      var stripCanvas = buildHorizontalStripCanvas(state.frames, w, h, null);
-      var aBg = document.createElement("a");
-      aBg.download = "wing_bg_strip_" + stripCanvas.width + "x" + stripCanvas.height + ".png";
-      aBg.href = stripCanvas.toDataURL("image/png");
-      aBg.click();
-      disposeCanvas(stripCanvas);
-      window.closeAnimPreview();
-      document.getElementById("modal-saved-dialog").classList.add("open");
-      return;
-    }
-    var sheet = document.createElement("canvas");
-    sheet.width = w * n;
-    sheet.height = h;
-    var sctx = sheet.getContext("2d");
-    var tCanvases = state.frames.map(function(fd) {
-      return createTransparentFrameCanvas(fd, state.transparentColor);
-    });
-    for (var k = 0; k < n; k++) {
-      sctx.drawImage(tCanvases[k], k * w, 0);
-      disposeCanvas(tCanvases[k]);
-    }
+    var pv = document.getElementById("preview-stage");
     var a = document.createElement("a");
-    a.download = "wing_anim_" + w + "x" + h + "_" + n + "frames.png";
-    a.href = sheet.toDataURL("image/png");
+    a.download = "wing_preview_" + Date.now() + ".png";
+    a.href = pv.toDataURL("image/png");
     a.click();
-    disposeCanvas(sheet);
-    window.closeAnimPreview();
-    document.getElementById("modal-saved-dialog").classList.add("open");
   };
 
-  window.afterSaveChoice = function(goTitle) {
-    document.getElementById("modal-saved-dialog").classList.remove("open");
-    if (goTitle) {
-      window.showScreen("screen-title");
-    }
-  };
-
-  /* =========================================================
-     (3) PV(合体) フロー: 全員ボタン押下待機 → 保存確認 → ポケカラ割り当て
-     ========================================================= */
-  var myPvReady = false;
-
-  window.onPvJoinMenuClicked = function() {
-    if (isSingleMode()) {
-      // 一人モードは直接ポケカラ背景割り当て画面へ
-      openPokeSetup();
-      return;
-    }
-
-    // マルチモード: 全員がPV合体ボタンを押すまで待機
-    myPvReady = true;
-    if (state.role === "host") {
-      var me = roomMembers.find(function(m) { return m.playerId === 1; });
-      if (me) me.pvReady = true;
-      broadcastFromHost({ type: "pv_ready_sync", members: roomMembers });
-      onPvReadyUpdated();
-    } else {
-      sendToHost({ type: "pv_ready_toggle", playerId: state.myPlayerId, ready: true });
-    }
-
-    document.getElementById("multi-wait-title").textContent = "PV合体作業の準備待機中";
-    document.getElementById("multi-wait-desc").textContent = "参加者全員が「(3) PV (合体作業へ)」ボタンを押すまで待機しています...";
-    document.getElementById("btn-multi-wait-cancel").style.display = "inline-block";
-    updatePvReadyUI();
-    document.getElementById("modal-multi-wait-overlay").classList.add("open");
-  };
-
-  window.cancelPvReadyWait = function() {
-    myPvReady = false;
-    closeMultiWaitOverlay();
-    if (state.role === "host") {
-      var me = roomMembers.find(function(m) { return m.playerId === 1; });
-      if (me) me.pvReady = false;
-      broadcastFromHost({ type: "pv_ready_sync", members: roomMembers });
-    } else {
-      sendToHost({ type: "pv_ready_toggle", playerId: state.myPlayerId, ready: false });
-    }
-    updatePvReadyUI();
-  };
-
-  function updatePvReadyUI() {
-    var statusEl = document.getElementById("menu2-multi-pv-status");
-    if (isSingleMode()) {
-      statusEl.style.display = "none";
-      return;
-    }
-    statusEl.style.display = "block";
-    var readyCnt = roomMembers.filter(function(m) { return m.pvReady; }).length;
-    statusEl.textContent = "PV合体準備完了: " + readyCnt + " / " + roomMembers.length + "人";
-    renderMemberPills("multi-wait-members", function(m) {
-      return m.pvReady ? "完了" : "作業中";
-    });
-  }
-
-  function onPvReadyUpdated() {
-    updatePvReadyUI();
-    if (!isHost()) return;
-    if (roomMembers.length > 0 && roomMembers.every(function(m) { return m.pvReady; })) {
-      // 全員ボタンを押した！待機モーダルを閉じ、ホストにデータ保存確認ポップアップを表示
-      closeMultiWaitOverlay();
-      // リセット
-      roomMembers.forEach(function(m) { m.pvReady = false; });
-      broadcastFromHost({ type: "goto_poke_wait" });
-      document.getElementById("modal-host-save-ask").classList.add("open");
-    }
-  }
-
-  window.onHostSaveAskChoice = function(doSave) {
-    document.getElementById("modal-host-save-ask").classList.remove("open");
-    if (doSave) {
-      window.saveProjectToFile(true);
-      showSyncToast("セーブファイルを保存しました！");
-    }
-    openPokeSetup();
-  };
-
-  /* ポケカラ用 (縦3枠) 上段・中段・下段割り当て */
-  var pokeSlotsData = [null, null, null];
-  var pokeScrollon = true;
-  var pokeScrollSpeed = 3;
-  var pokeAxis = "h";
-  var pokeDir = "left";
-  var pokeOffset = 0;
-  var pokeTimer = null;
-  var tierNamesJp = ["上段", "中段", "下段"];
-
-  function getVerticalThreeTierLayout(totalW, totalH) {
-    var bottomPadY = Math.max(24, Math.round(totalH * 0.06));
-    var sidePadX = 0;
-    var stackH = Math.max(60, totalH - bottomPadY);
-    var tierH = Math.floor(stackH / 3);
-    var boxW = totalW - sidePadX * 2;
-    var tiers = [];
-    for (var i = 0; i < 3; i++) {
-      var topY = i * tierH;
-      var h = (i === 2) ? (stackH - topY) : tierH;
-      tiers.push({
-        index: i,
-        boxX: sidePadX,
-        boxY: topY,
-        boxW: boxW,
-        boxH: Math.max(20, h)
-      });
-    }
-    return tiers;
-  }
-
-  window.openPokeSetup = function() {
-    var box = document.getElementById("poke-slot-selectors");
-    var html = "";
-    for (var s = 0; s < 3; s++) {
-      html += "<div style='margin-bottom:8px;'><b>" + tierNamesJp[s] + ":</b> ";
-      html += "<select id='poke-sel-" + s + "' class='count-select' style='width:220px;'>";
-      html += "<option value='-1'" + (bgAssets.length === 0 ? " selected" : "") + ">なし (白背景)</option>";
-      for (var c = 0; c < bgAssets.length; c++) {
-        var defaultSel = (c === (s % Math.max(1, bgAssets.length)) && bgAssets.length > 0) ? " selected" : "";
-        html += "<option value='" + c + "'" + defaultSel + ">" + bgAssets[c].label + "</option>";
-      }
-      html += "</select></div>";
-    }
-    box.innerHTML = html;
-    window.showScreen("screen-poke-setup");
-  };
-
-  window.backFromPokeSetup = function() {
-    window.showScreen("screen-menu2");
-  };
-
-  window.buildPokeVerticalPreview = function() {
-    for (var s = 0; s < 3; s++) {
-      var val = parseInt(document.getElementById("poke-sel-" + s).value, 10);
-      if (isNaN(val) || val < 0 || !bgAssets[val]) {
-        pokeSlotsData[s] = null;
-      } else {
-        pokeSlotsData[s] = bgAssets[val];
-      }
-    }
-    pokeScrollon = true;
-    pokeOffset = 0;
-    window.setPokeAxis(pokeAxis);
-
-    document.getElementById("poke-host-controls").style.display = "block";
-    document.getElementById("poke-vote-controls").style.display = "none";
-    var sendBtn = document.getElementById("btn-poke-host-send");
-    sendBtn.textContent = isSingleMode() ? "OK (制限時間設定へ)" : "OK (全員にプレビュー送信)";
-
-    window.showScreen("screen-poke-preview");
-    startPokePreviewLoop();
-  };
-
-  window.togglePokeScroll = function() {
-    pokeScrollon = !pokeScrollon;
-    var btn = document.getElementById("poke-scroll-toggle");
-    btn.textContent = "スクロール: " + (pokeScrollon ? "ON" : "OFF");
-    btn.classList.toggle("active", pokeScrollon);
-  };
-
-  window.changePokeScrollSpeed = function(v) {
-    pokeScrollSpeed = parseInt(v, 10) || 3;
-    var lbl = document.getElementById("poke-speed-val");
-    if (lbl) lbl.textContent = String(pokeScrollSpeed);
-  };
-
-  window.setPokeAxis = function(ax) {
-    pokeAxis = ax;
-    document.getElementById("poke-axis-v").classList.toggle("active", ax === "v");
-    document.getElementById("poke-axis-h").classList.toggle("active", ax === "h");
-    document.getElementById("poke-dir-v-row").style.display = (ax === "v") ? "flex" : "none";
-    document.getElementById("poke-dir-h-row").style.display = (ax === "h") ? "flex" : "none";
-    window.setPokeDir(ax === "v" ? "up" : "left");
-  };
-
-  window.setPokeDir = function(d) {
-    pokeDir = d;
-    document.getElementById("poke-v-up").classList.toggle("active", d === "up");
-    document.getElementById("poke-v-down").classList.toggle("active", d === "down");
-    document.getElementById("poke-h-right").classList.toggle("active", d === "right");
-    document.getElementById("poke-h-left").classList.toggle("active", d === "left");
-  };
-
-  function drawVerticalThreeTierScene(ctx, w, h, offsetVal, tickMs, withGuideLines) {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
-    var tiers = getVerticalThreeTierLayout(w, h);
-    for (var s = 0; s < 3; s++) {
-      var t = tiers[s];
-      var bg = pokeSlotsData[s];
-      if (bg && bg.stripCanvas) {
-        drawAspectSeamlessLoop(ctx, bg.stripCanvas, t.boxX, t.boxY, t.boxW, t.boxH, offsetVal, pokeAxis, pokeDir);
-      }
-      if (withGuideLines) {
-        ctx.save();
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
-        ctx.setLineDash([4, 4]);
-        ctx.strokeRect(t.boxX, t.boxY, t.boxW, t.boxH);
-        ctx.restore();
-      }
-    }
-
-    for (var i = 0; i < placedStamps.length; i++) {
-      var ps = placedStamps[i];
-      var st = ps.stamp;
-      if (!st || !st.frameCanvases || st.frameCanvases.length === 0) continue;
-      var sc = ps.scale || st.scale || 1.0;
-      var targetTier = tiers[ps.tier] || tiers[0];
-      var baseScale = Math.max(0.45, targetTier.boxH / Math.max(40, st.height));
-      var dw = Math.max(12, Math.round(st.width * sc * baseScale));
-      var dh = Math.max(12, Math.round(st.height * sc * baseScale));
-      var stepFrames = Math.max(1, Math.round((st.speed || 200) / 50));
-      var fIdx = Math.floor(tickMs / (stepFrames * 50)) % st.frameCanvases.length;
-      var sCan = st.frameCanvases[fIdx];
-      if (sCan) {
-        ctx.drawImage(sCan, Math.round(ps.x), Math.round(ps.y), dw, dh);
-      }
-    }
-  }
-
-  function startPokePreviewLoop() {
-    if (pokeTimer) clearInterval(pokeTimer);
-    var pCanvasEl = document.getElementById("poke-preview-canvas");
-    var pCtxEl = pCanvasEl.getContext("2d");
-    var tick = 0;
-    function tickLoop() {
-      tick += 40;
-      if (pokeScrollon) {
-        pokeOffset += pokeScrollSpeed;
-      }
-      drawVerticalThreeTierScene(pCtxEl, pCanvasEl.width, pCanvasEl.height, pokeOffset, tick, false);
-    }
-    tickLoop();
-    pokeTimer = setInterval(tickLoop, 40);
-  }
-
-  /* ホストがプレビュー確定 → 全員に送信 & 全員OK/NO投票 */
-  window.confirmPokePreviewAndStartTimer = function() {
-    if (isSingleMode()) {
-      if (pokeTimer) clearInterval(pokeTimer);
-      window.showScreen("screen-pv-timer-setup");
-      return;
-    }
-
-    // マルチ時: 全員の投票をリセットして全員へプレビュー設定を送信
-    roomMembers.forEach(function(m) { m.pokeVote = null; });
-    var previewPacket = {
-      type: "poke_preview_broadcast",
-      slotIds: pokeSlotsData.map(function(bg) { return bg ? bg.id : ""; }),
-      scrollon: pokeScrollon,
-      scrollSpeed: pokeScrollSpeed,
-      axis: pokeAxis,
-      dir: pokeDir,
-      members: roomMembers
-    };
-    broadcastFromHost(previewPacket);
-
-    document.getElementById("poke-host-controls").style.display = "none";
-    document.getElementById("poke-vote-controls").style.display = "block";
-    document.getElementById("btn-poke-vote-ok").disabled = false;
-    document.getElementById("btn-poke-vote-no").disabled = false;
-    updatePokeVoteUI();
-  };
-
-  function applyRemotePokePreview(msg) {
-    pokeSlotsData = (msg.slotIds || ["", "", ""]).map(function(sid) {
-      return bgAssets.find(function(b) { return b.id === sid; }) || null;
-    });
-    pokeScrollon = !!msg.scrollon;
-    pokeScrollSpeed = msg.scrollSpeed || 3;
-    pokeAxis = msg.axis || "h";
-    pokeDir = msg.dir || "left";
-    pokeOffset = 0;
-    roomMembers = msg.members || roomMembers;
-
-    document.getElementById("poke-host-controls").style.display = "none";
-    document.getElementById("poke-vote-controls").style.display = "block";
-    document.getElementById("btn-poke-vote-ok").disabled = false;
-    document.getElementById("btn-poke-vote-no").disabled = false;
-    updatePokeVoteUI();
-    window.showScreen("screen-poke-preview");
-    startPokePreviewLoop();
-  }
-
-  window.submitPokePreviewVote = function(isOk) {
-    document.getElementById("btn-poke-vote-ok").disabled = true;
-    document.getElementById("btn-poke-vote-no").disabled = true;
-    if (state.role === "host") {
-      var me = roomMembers.find(function(m) { return m.playerId === 1; });
-      if (me) me.pokeVote = isOk ? "OK" : "NO";
-      broadcastFromHost({ type: "poke_vote_sync", members: roomMembers });
-      onPokeVoteUpdated();
-    } else {
-      sendToHost({ type: "poke_vote", playerId: state.myPlayerId, ok: isOk });
-    }
-  };
-
-  function updatePokeVoteUI() {
-    renderMemberPills("poke-vote-status", function(m) {
-      return m.pokeVote ? m.pokeVote : "確認中";
-    });
-  }
-
-  function onPokeVoteUpdated() {
-    updatePokeVoteUI();
-    if (!isHost()) return;
-    // 1人でもNOを出したら即再調整へ戻す
-    if (roomMembers.some(function(m) { return m.pokeVote === "NO"; })) {
-      showSyncToast("NOが選択されたため、再調整画面へ戻ります");
-      document.getElementById("poke-vote-controls").style.display = "none";
-      document.getElementById("poke-host-controls").style.display = "block";
-      broadcastFromHost({ type: "poke_vote_rejected" });
-      return;
-    }
-    // 全員OKなら時間設定画面へ
-    if (roomMembers.length > 0 && roomMembers.every(function(m) { return m.pokeVote === "OK"; })) {
-      if (pokeTimer) clearInterval(pokeTimer);
-      broadcastFromHost({ type: "goto_timer_wait" });
-      window.showScreen("screen-pv-timer-setup");
-    }
-  }
-
-  window.backFromTimerSetup = function() {
-    window.showScreen("screen-poke-preview");
-    startPokePreviewLoop();
-  };
-
-  /* =========================================================
-     制限時間(1~5分)・スタンプ配置編集・リアルタイム配置同期
-     ========================================================= */
-  var pvCanvas = document.getElementById("pv-canvas");
-  var pvCtx = pvCanvas.getContext("2d");
-  var selectedStampIdx = 0;
-  var pvTier = 0;
-  var pvSlot = 0;
-  var placedStamps = []; // { uid, stamp, tier, slot, scale, x, y }
-  var pvRenderTimer = null;
-  var pvCountdownTimer = null;
-  var pvRemainingSec = 60;
-  var draggingPlacedIdx = -1;
-  var dragOffsetX = 0;
-  var dragOffsetY = 0;
-
-  window.setPvTier = function(t) {
-    pvTier = t;
-    [0, 1, 2].forEach(function(i) {
-      document.getElementById("pv-tier-" + (i + 1)).classList.toggle("active", i === t);
-    });
-    updatePvTargetBadge();
-  };
-
-  window.setPvSlot = function(s) {
-    pvSlot = s;
-    [0, 1, 2].forEach(function(i) {
-      document.getElementById("pv-slot-" + (i + 1)).classList.toggle("active", i === s);
-    });
-    updatePvTargetBadge();
-  };
-
-  function updatePvTargetBadge() {
-    document.getElementById("pv-target-badge").textContent = "対象:" + tierNamesJp[pvTier] + "/" + (pvSlot + 1) + "枚目";
-  }
-
-  function refreshStampScaleLabel() {
-    var lbl = document.getElementById("pv-stamp-scale-lbl");
-    if (!lbl) return;
-    var sc = 1.0;
-    if (draggingPlacedIdx >= 0 && placedStamps[draggingPlacedIdx]) {
-      sc = placedStamps[draggingPlacedIdx].scale || 1.0;
-    } else if (registeredStamps[selectedStampIdx]) {
-      sc = registeredStamps[selectedStampIdx].scale || 1.0;
-    }
-    lbl.textContent = Math.round(sc * 100) + "%";
-  }
-
-  window.changeSelectedStampScale = function(delta) {
-    if (draggingPlacedIdx >= 0 && placedStamps[draggingPlacedIdx]) {
-      var curObj = placedStamps[draggingPlacedIdx];
-      curObj.scale = Math.min(3.0, Math.max(0.2, Math.round(((curObj.scale || 1.0) + delta) * 100) / 100));
-      refreshStampScaleLabel();
-      return;
-    }
-    if (registeredStamps[selectedStampIdx]) {
-      var st = registeredStamps[selectedStampIdx];
-      st.scale = Math.min(3.0, Math.max(0.2, Math.round(((st.scale || 1.0) + delta) * 100) / 100));
-      refreshStampScaleLabel();
-    }
-  };
-
-  window.startPvEditingSession = function(customMinutes, fromPeer) {
-    var mins = customMinutes || parseInt(document.getElementById("select-pv-minutes").value, 10) || 1;
-    mins = Math.min(5, Math.max(1, mins));
-    if (!fromPeer && !isSingleMode()) {
-      broadcastFromHost({ type: "round_start", minutes: mins });
-    }
-    pvRemainingSec = mins * 60;
-    renderStampList();
-    refreshStampScaleLabel();
-    updatePvTargetBadge();
-    updatePvTimerLabel();
-
-    // マルチ時はホストのみ強制終了ボタンを表示（タイマー終了時は全員自動終了）
-    var earlyBtn = document.getElementById("btn-pv-early-finish");
-    var forceBtn = document.getElementById("btn-pv-force-end");
-    if (isSingleMode()) {
-      earlyBtn.style.display = "inline-block";
-      forceBtn.style.display = "inline-block";
-    } else {
-      earlyBtn.style.display = isHost() ? "inline-block" : "none";
-      forceBtn.style.display = isHost() ? "inline-block" : "none";
-    }
-
-    window.showScreen("screen-pv");
-    if (pvCountdownTimer) clearInterval(pvCountdownTimer);
-    pvCountdownTimer = setInterval(function() {
-      pvRemainingSec--;
-      updatePvTimerLabel();
-      if (pvRemainingSec <= 0) {
-        clearInterval(pvCountdownTimer);
-        if (isHost()) {
-          finishPvEditingRound(false);
-        }
-      }
-    }, 1000);
-    startPvEditCanvasLoop();
-  };
-
-  function updatePvTimerLabel() {
-    var m = Math.floor(Math.max(0, pvRemainingSec) / 60);
-    var s = Math.max(0, pvRemainingSec) % 60;
-    document.getElementById("pv-timer-badge").textContent = "残り " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-  }
-
-  function renderStampList() {
-    var listEl = document.getElementById("stamp-list");
-    listEl.innerHTML = "";
-    if (registeredStamps.length === 0) {
-      listEl.innerHTML = "<div style='font-size: 10px; color: #666; padding: 4px;'>共有スタンプがありません。</div>";
-      return;
-    }
-    for (var i = 0; i < registeredStamps.length; i++) {
-      (function(idx, st) {
-        var row = document.createElement("div");
-        row.className = "stamp-item" + (idx === selectedStampIdx ? " selected-stamp" : "");
-        row.textContent = st.name + " (" + (st.frameCanvases ? st.frameCanvases.length : 1) + "枚)";
-        row.onclick = function() {
-          selectedStampIdx = idx;
-          renderStampList();
-          refreshStampScaleLabel();
-        };
-        listEl.appendChild(row);
-      })(i, registeredStamps[i]);
-    }
-  }
-
-  window.placeSelectedStamp = function() {
-    if (registeredStamps.length === 0) {
-      alert("先にアニメーション素材からスタンプ登録を行ってください。");
-      return;
-    }
-    var st = registeredStamps[selectedStampIdx] || registeredStamps[0];
-    var tiers = getVerticalThreeTierLayout(pvCanvas.width, pvCanvas.height);
-    var targetTier = tiers[pvTier] || tiers[0];
-    var newPlaced = {
-      uid: "pl_p" + state.myPlayerId + "_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-      stamp: st,
-      tier: pvTier,
-      slot: pvSlot,
-      scale: st.scale || 1.0,
-      x: targetTier.boxX + 12 + (placedStamps.length * 18) % 120,
-      y: targetTier.boxY + 6
-    };
-    placedStamps.push(newPlaced);
-
-    if (!isSingleMode()) {
-      var syncPacket = {
-        type: "stamp_place_sync",
-        placed: {
-          uid: newPlaced.uid,
-          stampId: st.id,
-          tier: newPlaced.tier,
-          slot: newPlaced.slot,
-          scale: newPlaced.scale,
-          x: newPlaced.x,
-          y: newPlaced.y
-        }
-      };
-      if (state.role === "host") broadcastFromHost(syncPacket);
-      else sendToHost(syncPacket);
-    }
-  };
-
-  function applyRemotePlacedStamp(pData) {
-    if (!pData || !pData.uid) return;
-    if (placedStamps.some(function(p) { return p.uid === pData.uid; })) return;
-    var st = registeredStamps.find(function(s) { return s.id === pData.stampId; });
-    if (!st) return;
-    placedStamps.push({
-      uid: pData.uid,
-      stamp: st,
-      tier: pData.tier || 0,
-      slot: pData.slot || 0,
-      scale: pData.scale || 1.0,
-      x: pData.x || 20,
-      y: pData.y || 20
-    });
-  }
-
-  function applyRemoteMoveStamp(mData) {
-    if (!mData || !mData.uid) return;
-    var target = placedStamps.find(function(p) { return p.uid === mData.uid; });
-    if (target) {
-      target.x = mData.x;
-      target.y = mData.y;
-      if (mData.scale) target.scale = mData.scale;
-    }
-  }
-
-  function getPlacedStampRect(ps, canvasW, canvasH) {
-    var tiers = getVerticalThreeTierLayout(canvasW, canvasH);
-    var targetTier = tiers[ps.tier] || tiers[0];
-    var sc = ps.scale || ps.stamp.scale || 1.0;
-    var baseScale = Math.max(0.45, targetTier.boxH / Math.max(40, ps.stamp.height));
-    return {
-      x: ps.x,
-      y: ps.y,
-      w: Math.max(12, Math.round(ps.stamp.width * sc * baseScale)),
-      h: Math.max(12, Math.round(ps.stamp.height * sc * baseScale))
-    };
-  }
-
-  function renderPvCompositeFrame(targetCtx, w, h, tickMs) {
-    var scrollPx = pokeScrollon ? Math.floor((tickMs / 40) * pokeScrollSpeed) : 0;
-    drawVerticalThreeTierScene(targetCtx, w, h, scrollPx, tickMs, false);
-  }
-
-  function startPvEditCanvasLoop() {
-    if (pvRenderTimer) clearInterval(pvRenderTimer);
-    var tick = 0;
-    pvRenderTimer = setInterval(function() {
-      tick += 50;
-      var scrollPx = pokeScrollon ? Math.floor((tick / 40) * pokeScrollSpeed) : 0;
-      drawVerticalThreeTierScene(pvCtx, pvCanvas.width, pvCanvas.height, scrollPx, tick, true);
-    }, 50);
-  }
-
-  function getPvXY(cx, cy) {
-    var r = pvCanvas.getBoundingClientRect();
-    return {
-      x: (cx - r.left) * (pvCanvas.width / r.width),
-      y: (cy - r.top) * (pvCanvas.height / r.height)
-    };
-  }
-
-  function onPvDown(cx, cy) {
-    var pt = getPvXY(cx, cy);
-    for (var i = placedStamps.length - 1; i >= 0; i--) {
-      var rect = getPlacedStampRect(placedStamps[i], pvCanvas.width, pvCanvas.height);
-      if (pt.x >= rect.x && pt.x <= rect.x + rect.w && pt.y >= rect.y && pt.y <= rect.y + rect.h) {
-        draggingPlacedIdx = i;
-        dragOffsetX = pt.x - rect.x;
-        dragOffsetY = pt.y - rect.y;
-        refreshStampScaleLabel();
-        return;
-      }
-    }
-  }
-
-  function onPvMove(cx, cy) {
-    if (draggingPlacedIdx < 0) return;
-    var pt = getPvXY(cx, cy);
-    placedStamps[draggingPlacedIdx].x = pt.x - dragOffsetX;
-    placedStamps[draggingPlacedIdx].y = pt.y - dragOffsetY;
-  }
-
-  function onPvUp() {
-    if (draggingPlacedIdx >= 0 && placedStamps[draggingPlacedIdx] && !isSingleMode()) {
-      var moved = placedStamps[draggingPlacedIdx];
-      var movePacket = {
-        type: "stamp_move_sync",
-        uid: moved.uid,
-        x: moved.x,
-        y: moved.y,
-        scale: moved.scale
-      };
-      if (state.role === "host") broadcastFromHost(movePacket);
-      else sendToHost(movePacket);
-    }
-    draggingPlacedIdx = -1;
-    refreshStampScaleLabel();
-  }
-
-  pvCanvas.addEventListener("mousedown", function(e) { onPvDown(e.clientX, e.clientY); });
-  window.addEventListener("mousemove", function(e) { onPvMove(e.clientX, e.clientY); });
-  window.addEventListener("mouseup", onPvUp);
-  pvCanvas.addEventListener("touchstart", function(e) {
-    if (e.touches.length === 1) {
-      e.preventDefault();
-      onPvDown(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, { passive: false });
-  pvCanvas.addEventListener("touchmove", function(e) {
-    if (draggingPlacedIdx >= 0 && e.touches.length === 1) {
-      e.preventDefault();
-      onPvMove(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, { passive: false });
-  pvCanvas.addEventListener("touchend", onPvUp);
-
-  /* =========================================================
-     ③ 動画合体(シーン別・長尺PV)
-     ========================================================= */
-  var sceneItems = [];
-  var isJoiningBusy = false;
-
-  window.openSceneJoinScreen = function() {
-    renderSceneQueue();
-    document.getElementById("scene-join-status").textContent = "";
-    window.showScreen("screen-scene-join");
-  };
-
-  window.handleSceneFilesAdd = function(files) {
-    if (!files || files.length === 0) return;
-    for (var i = 0; i < files.length; i++) {
-      var f = files[i];
-      sceneItems.push({
-        id: "sc_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 6),
-        name: f.name,
-        url: URL.createObjectURL(f)
-      });
-    }
-    document.getElementById("scene-file-input").value = "";
-    renderSceneQueue();
-  };
-
-  window.moveSceneItem = function(idx, delta) {
-    if (isJoiningBusy) return;
-    var target = idx + delta;
-    if (target < 0 || target >= sceneItems.length) return;
-    var tmp = sceneItems[idx];
-    sceneItems[idx] = sceneItems[target];
-    sceneItems[target] = tmp;
-    renderSceneQueue();
-  };
-
-  window.removeSceneItem = function(idx) {
-    if (isJoiningBusy) return;
-    var item = sceneItems[idx];
-    if (item && item.url) {
-      try { URL.revokeObjectURL(item.url); } catch (e) {}
-    }
-    sceneItems.splice(idx, 1);
-    renderSceneQueue();
-  };
-
-  window.clearSceneQueue = function() {
-    if (isJoiningBusy) return;
-    for (var i = 0; i < sceneItems.length; i++) {
-      if (sceneItems[i] && sceneItems[i].url) {
-        try { URL.revokeObjectURL(sceneItems[i].url); } catch (e) {}
-      }
-    }
-    sceneItems = [];
-    renderSceneQueue();
-  };
-
-  function renderSceneQueue() {
-    var box = document.getElementById("scene-list-container");
-    box.innerHTML = "";
-    if (sceneItems.length === 0) {
-      box.innerHTML = "<div style='font-size: 11px; color:#666; text-align:center; padding: 12px;'>シーン動画がまだありません。「+ シーン動画を追加」から選択してください。</div>";
-      return;
-    }
-    for (var i = 0; i < sceneItems.length; i++) {
-      (function(idx, sc) {
-        var row = document.createElement("div");
-        row.className = "scene-card-row";
-        var label = document.createElement("div");
-        label.className = "scene-name-label";
-        label.textContent = "シーン" + (idx + 1) + ": " + sc.name;
-        var group = document.createElement("div");
-        group.className = "scene-action-group";
-
-        var upBtn = document.createElement("button");
-        upBtn.type = "button"; upBtn.className = "mini-pill"; upBtn.textContent = "▲";
-        upBtn.disabled = (idx === 0);
-        upBtn.onclick = function() { window.moveSceneItem(idx, -1); };
-
-        var dnBtn = document.createElement("button");
-        dnBtn.type = "button"; dnBtn.className = "mini-pill"; dnBtn.textContent = "▼";
-        dnBtn.disabled = (idx === sceneItems.length - 1);
-        dnBtn.onclick = function() { window.moveSceneItem(idx, 1); };
-
-        var delBtn = document.createElement("button");
-        delBtn.type = "button"; delBtn.className = "mini-pill"; delBtn.textContent = "削除";
-        delBtn.onclick = function() { window.removeSceneItem(idx); };
-
-        group.appendChild(upBtn); group.appendChild(dnBtn); group.appendChild(delBtn);
-        row.appendChild(label); row.appendChild(group);
-        box.appendChild(row);
-      })(i, sceneItems[i]);
-    }
-  }
-
-  window.runSceneJoinExport = function() {
-    if (isJoiningBusy) return;
-    if (sceneItems.length === 0) {
-      alert("シーン動画を1つ以上追加してください。");
-      return;
-    }
-    var outCanvas = document.createElement("canvas");
-    outCanvas.width = 360;
-    outCanvas.height = 640;
-    var outCtx = outCanvas.getContext("2d");
-    if (!outCanvas.captureStream || typeof MediaRecorder === "undefined") {
-      alert("このブラウザは動画結合・録画(MediaRecorder)に未対応です。");
-      return;
-    }
-    isJoiningBusy = true;
-    var runBtn = document.getElementById("btn-scene-join-run");
-    var backBtn = document.getElementById("btn-scene-join-back");
-    var statusEl = document.getElementById("scene-join-status");
-    runBtn.disabled = true; backBtn.disabled = true;
-
-    var mimeType = "";
-    var ext = "mp4";
-    if (MediaRecorder.isTypeSupported("video/mp4")) {
-      mimeType = "video/mp4"; ext = "mp4";
-    } else if (MediaRecorder.isTypeSupported("video/webm; codecs=vp8")) {
-      mimeType = "video/webm; codecs=vp8"; ext = "webm";
-    } else if (MediaRecorder.isTypeSupported("video/webm")) {
-      mimeType = "video/webm"; ext = "webm";
-    }
-    var stream = outCanvas.captureStream(30);
-    var chunks = [];
-    var recorder;
-    try {
-      recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType: mimeType, videoBitsPerSecond: 1500000 })
-        : new MediaRecorder(stream);
-    } catch (e) {
-      isJoiningBusy = false;
-      runBtn.disabled = false; backBtn.disabled = false;
-      alert("録画の初期化に失敗しました。");
-      return;
-    }
-    recorder.ondataavailable = function(ev) {
-      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-    };
-    var vid = document.createElement("video");
-    vid.muted = true; vid.playsInline = true; vid.preload = "auto";
-    var rafId = null;
-
-    function drawFrameLoop() {
-      if (!isJoiningBusy) return;
-      outCtx.fillStyle = "#000000";
-      outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
-      if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0) {
-        var scale = Math.min(outCanvas.width / vid.videoWidth, outCanvas.height / vid.videoHeight);
-        var dw = vid.videoWidth * scale;
-        var dh = vid.videoHeight * scale;
-        var dx = (outCanvas.width - dw) / 2;
-        var dy = (outCanvas.height - dh) / 2;
-        outCtx.drawImage(vid, dx, dy, dw, dh);
-      }
-      rafId = requestAnimationFrame(drawFrameLoop);
-    }
-
-    recorder.onstop = function() {
-      if (rafId) cancelAnimationFrame(rafId);
-      disposeCanvas(outCanvas);
-      isJoiningBusy = false;
-      runBtn.disabled = false; backBtn.disabled = false;
-      var blob = new Blob(chunks, { type: mimeType || "video/webm" });
-      var dlUrl = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.download = "wing_long_pv_" + sceneItems.length + "scenes." + ext;
-      a.href = dlUrl;
-      a.click();
-      setTimeout(function() { URL.revokeObjectURL(dlUrl); }, 3000);
-      statusEl.textContent = "完了! 全" + sceneItems.length + "シーンをつないだ長尺PVを出力しました。";
-      document.getElementById("modal-saved-dialog").classList.add("open");
-    };
-
-    function playNextScene(idx) {
-      if (idx >= sceneItems.length) {
-        if (recorder.state !== "inactive") recorder.stop();
-        return;
-      }
-      statusEl.textContent = "シーン結合中: シーン" + (idx + 1) + "/" + sceneItems.length + " (" + sceneItems[idx].name + ")";
-      vid.onloadeddata = null;
-      vid.onended = function() { playNextScene(idx + 1); };
-      vid.onerror = function() { playNextScene(idx + 1); };
-      vid.pause();
-      vid.removeAttribute("src");
-      vid.load();
-      vid.onloadeddata = function() {
-        vid.onloadeddata = null;
-        vid.currentTime = 0;
-        var p = vid.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(function() { playNextScene(idx + 1); });
-        }
-      };
-      vid.src = sceneItems[idx].url;
-      vid.load();
-    }
-
-    recorder.start();
-    drawFrameLoop();
-    playNextScene(0);
-  };
-
-  /* =========================================================
-     制限時間終了 → 合体プレビュー → 全員完了 or 再度編集ループ → 各自保存
-     ========================================================= */
-  var resultLoopTimer = null;
-  var recordedVideoBlob = null;
-  var recordedVideoExt = "mp4";
-  var pvPlaybackSec = 5;
-  var resultElapsedMs = 0;
-
-  window.changePvPlaybackDuration = function(secVal) {
-    pvPlaybackSec = Math.max(2, Math.min(30, parseInt(secVal, 10) || 5));
-    var rangeEl = document.getElementById("pv-play-sec-range");
-    var valEl = document.getElementById("pv-play-sec-val");
-    if (rangeEl && rangeEl.value !== String(pvPlaybackSec)) {
-      rangeEl.value = String(pvPlaybackSec);
-    }
-    if (valEl) valEl.textContent = String(pvPlaybackSec);
-    if (resultElapsedMs > pvPlaybackSec * 1000) {
-      resultElapsedMs = 0;
-    }
-    updateResultElapsedLabel();
-  };
-
-  function updateResultElapsedLabel() {
-    var el = document.getElementById("pv-play-elapsed-lbl");
-    if (!el) return;
-    var curSec = Math.min(pvPlaybackSec, resultElapsedMs / 1000);
-    el.textContent = curSec.toFixed(1) + "s / " + pvPlaybackSec.toFixed(1) + "s";
-  }
-
-  window.finishPvEditingRound = function(fromPeer) {
-    if (pvCountdownTimer) clearInterval(pvCountdownTimer);
-    if (pvRenderTimer) clearInterval(pvRenderTimer);
-    if (!fromPeer && !isSingleMode()) {
-      broadcastFromHost({ type: "round_finish" });
-    }
-    openPvRoundResultModal();
-  };
-
-  function openPvRoundResultModal() {
-    var rCan = document.getElementById("pv-result-canvas");
-    var rCtx = rCan.getContext("2d");
-    var tick = 0;
-    resultElapsedMs = 0;
-    updateResultElapsedLabel();
-
-    if (resultLoopTimer) clearInterval(resultLoopTimer);
-    resultLoopTimer = setInterval(function() {
-      tick += 60;
-      resultElapsedMs += 60;
-      var maxMs = pvPlaybackSec * 1000;
-      if (resultElapsedMs >= maxMs) {
-        resultElapsedMs = 0;
-      }
-      updateResultElapsedLabel();
-      renderPvCompositeFrame(rCtx, rCan.width, rCan.height, tick);
-    }, 60);
-
-    document.getElementById("pv-final-save-box").style.display = "none";
-
-    if (isSingleMode()) {
-      document.getElementById("pv-multi-round-vote-box").style.display = "none";
-      document.getElementById("pv-single-decision-box").style.display = "block";
-    } else {
-      roomMembers.forEach(function(m) { m.roundVote = null; });
-      document.getElementById("pv-single-decision-box").style.display = "none";
-      document.getElementById("pv-multi-round-vote-box").style.display = "block";
-      document.getElementById("btn-round-done").disabled = false;
-      document.getElementById("btn-round-retry").disabled = false;
-      updateRoundVoteUI();
-    }
-
-    document.getElementById("modal-pv-round-result").classList.add("open");
-    checkPortraitOverlay();
-  }
-
-  window.submitRoundResultVote = function(choice) {
-    // choice: "done" or "retry"
-    document.getElementById("btn-round-done").disabled = true;
-    document.getElementById("btn-round-retry").disabled = true;
-    if (state.role === "host") {
-      var me = roomMembers.find(function(m) { return m.playerId === 1; });
-      if (me) me.roundVote = choice;
-      broadcastFromHost({ type: "round_vote_sync", members: roomMembers });
-      onRoundVoteUpdated();
-    } else {
-      sendToHost({ type: "round_vote", playerId: state.myPlayerId, choice: choice });
-    }
-  };
-
-  function updateRoundVoteUI() {
-    renderMemberPills("pv-round-vote-status", function(m) {
-      if (m.roundVote === "done") return "完了";
-      if (m.roundVote === "retry") return "再度編集希望";
-      return "確認中";
-    });
-  }
-
-  function onRoundVoteUpdated() {
-    updateRoundVoteUI();
-    if (!isHost()) return;
-
-    // 1人でも「再度編集希望」がいたら、全員の投票が出揃った時点または即座に再編集設定へ
-    var allVoted = roomMembers.every(function(m) { return m.roundVote !== null; });
-    if (!allVoted) return;
-
-    if (roomMembers.some(function(m) { return m.roundVote === "retry"; })) {
-      // ホストが再度編集時間設定へ
-      if (resultLoopTimer) clearInterval(resultLoopTimer);
-      document.getElementById("modal-pv-round-result").classList.remove("open");
-      broadcastFromHost({ type: "round_retry_notice" });
-      showSyncToast("再度編集が希望されたため、制限時間を再設定してください");
-      window.showScreen("screen-pv-timer-setup");
-      return;
-    }
-
-    // 全員「完了」を押した場合、全員が動画データ保存フェーズへ移行
-    if (roomMembers.every(function(m) { return m.roundVote === "done"; })) {
-      broadcastFromHost({ type: "all_done_save" });
-      enterFinalSavePhase();
-    }
-  }
-
-  window.hostChooseAddMore = function() {
-    if (resultLoopTimer) clearInterval(resultLoopTimer);
-    document.getElementById("modal-pv-round-result").classList.remove("open");
-    window.showScreen("screen-pv-timer-setup");
-  };
-
-  function enterFinalSavePhase() {
-    document.getElementById("pv-multi-round-vote-box").style.display = "none";
-    document.getElementById("pv-single-decision-box").style.display = "none";
-    document.getElementById("pv-final-save-box").style.display = "block";
-    document.getElementById("btn-final-download").style.display = "none";
-    startFinalVideoExport();
-  }
-
-  function recordStandardVideoBlob(durationMs, callback) {
-    var recCanvas = document.createElement("canvas");
-    recCanvas.width = 360;
-    recCanvas.height = 640;
-    var recCtx = recCanvas.getContext("2d");
-    if (!recCanvas.captureStream || typeof MediaRecorder === "undefined") {
-      recCanvas.toBlob(function(pngBlob) {
-        disposeCanvas(recCanvas);
-        callback(pngBlob, "png");
-      }, "image/png");
-      return;
-    }
-    var stream = recCanvas.captureStream(24);
-    var mimeType = "";
-    if (MediaRecorder.isTypeSupported("video/mp4")) {
-      mimeType = "video/mp4"; recordedVideoExt = "mp4";
-    } else if (MediaRecorder.isTypeSupported("video/webm; codecs=vp8")) {
-      mimeType = "video/webm; codecs=vp8"; recordedVideoExt = "webm";
-    } else if (MediaRecorder.isTypeSupported("video/webm")) {
-      mimeType = "video/webm"; recordedVideoExt = "webm";
-    }
-    var chunks = [];
-    var recorder;
-    try {
-      recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType: mimeType, videoBitsPerSecond: 1400000 })
-        : new MediaRecorder(stream);
-    } catch (e) {
-      recCanvas.toBlob(function(pngBlob) {
-        disposeCanvas(recCanvas);
-        callback(pngBlob, "png");
-      }, "image/png");
-      return;
-    }
-    recorder.ondataavailable = function(ev) {
-      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-    };
-    var elapsed = 0;
-    var frameTimer = setInterval(function() {
-      elapsed += 50;
-      renderPvCompositeFrame(recCtx, recCanvas.width, recCanvas.height, elapsed);
-    }, 50);
-
-    recorder.onstop = function() {
-      clearInterval(frameTimer);
-      disposeCanvas(recCanvas);
-      var outMime = mimeType || "video/webm";
-      callback(new Blob(chunks, { type: outMime }), recordedVideoExt);
-    };
-    recorder.start();
-    setTimeout(function() {
-      if (recorder.state !== "inactive") recorder.stop();
-    }, durationMs);
-  }
-
-  window.startFinalVideoExport = function() {
-    document.getElementById("pv-single-decision-box").style.display = "none";
-    document.getElementById("pv-multi-round-vote-box").style.display = "none";
-    document.getElementById("pv-final-save-box").style.display = "block";
-    var dlBtn = document.getElementById("btn-final-download");
-    dlBtn.style.display = "none";
-
-    var totalMs = pvPlaybackSec * 1000;
-    document.getElementById("pv-mp4-status").textContent = "動画データを書き出し中 (" + pvPlaybackSec + "秒)... そのままお待ちください";
-    recordStandardVideoBlob(totalMs, function(blob, ext) {
-      recordedVideoBlob = blob;
-      recordedVideoExt = ext;
-      dlBtn.style.display = "inline-block";
-      document.getElementById("pv-mp4-status").textContent =
-        "完成！" + (ext === "mp4" ? "MP4" : ext.toUpperCase()) + "動画 (" + pvPlaybackSec + "秒) の保存準備ができました。";
-    });
-  };
-
-  window.chooseSaveLocationAndReturn = function() {
-    if (recordedVideoBlob) {
-      var url = URL.createObjectURL(recordedVideoBlob);
-      var a = document.createElement("a");
-      a.download = "wing_pv_combined." + recordedVideoExt;
-      a.href = url;
-      a.click();
-      setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
-    }
-    window.returnToTitleImmediately();
-  };
-
-  window.returnToTitleImmediately = function() {
-    if (resultLoopTimer) clearInterval(resultLoopTimer);
-    if (pvRenderTimer) clearInterval(pvRenderTimer);
-    if (pvCountdownTimer) clearInterval(pvCountdownTimer);
-    if (pokeTimer) clearInterval(pokeTimer);
-    recordedVideoBlob = null;
-    closeMultiWaitOverlay();
-    document.getElementById("modal-pv-round-result").classList.remove("open");
-    cleanupPeer();
-    window.showScreen("screen-title");
-  };
-
-  window.addEventListener("resize", function() {
-    checkPortraitOverlay();
-    fitDrawCanvas();
-  });
-
+  /* 初期デバイス設定 */
   window.applyDevice(detectInitialDevice());
   syncSingleSaveButtons();
 })();
